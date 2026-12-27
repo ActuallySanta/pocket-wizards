@@ -1,0 +1,15 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Web export (built by .github/workflows/deploy-web.yml)
+/Builds/
+
+# Written by the web deploy workflow
+/build_info.txt
+
+# Temporary copies of extension DLLs that Godot makes on Windows while the editor is open
+~*.dll
+
+# Godot editor scene-save temp files
+*.tscn*.tmp
