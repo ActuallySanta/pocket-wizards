@@ -1,3 +1,19 @@
 [gd_scene format=3 uid="uid://ccvci70mi8ou6"]
 
+[ext_resource type="PackedScene" uid="uid://dgp54eeulrda7" path="res://Scenes/player.tscn" id="1_jjgbg"]
+[ext_resource type="Script" uid="uid://dnfmcedrf01cv" path="res://Scripts/Spell System/spell_resource.gd" id="2_8gbba"]
+[ext_resource type="Resource" uid="uid://bu4rydf87njiw" path="res://Resources/Spells/test_spell.tres" id="3_jjvhh"]
+
 [node name="Main" type="Node" unique_id=233814234]
+
+[node name="Player" parent="." unique_id=89562447 instance=ExtResource("1_jjgbg")]
+position = Vector2(-25, -40)
+equipped_spells = Array[ExtResource("2_8gbba")]([ExtResource("3_jjvhh")])
+
+[node name="Player2" parent="." unique_id=601164945 instance=ExtResource("1_jjgbg")]
+position = Vector2(25, -40)
+scale = Vector2(-1, 1)
+equipped_spells = Array[ExtResource("2_8gbba")]([ExtResource("3_jjvhh")])
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1759258232]
+zoom = Vector2(8, 8)

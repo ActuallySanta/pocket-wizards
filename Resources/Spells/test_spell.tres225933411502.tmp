@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SpellResource" format=3 uid="uid://bu4rydf87njiw"]
+
+[ext_resource type="PackedScene" uid="uid://rxhajywkxwn0" path="res://Scenes/ball_spell.tscn" id="1_ek4xl"]
+[ext_resource type="Script" uid="uid://cadrunm6wugdl" path="res://Scenes/Components/component_parent.gd" id="1_yitqg"]
+[ext_resource type="Script" uid="uid://dnfmcedrf01cv" path="res://Scripts/Spell System/spell_resource.gd" id="2_ek4xl"]
+
+[resource]
+script = ExtResource("2_ek4xl")
+name = "Test Spell"
+base_spell_scene = ExtResource("1_ek4xl")
+metadata/_custom_type_script = "uid://dnfmcedrf01cv"

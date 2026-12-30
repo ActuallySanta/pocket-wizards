@@ -1,9 +1,7 @@
-extends Node
-class_name SpellParent
+@abstract class_name RuntimeSpellParent
+extends CharacterBody2D
 
-@export var sprite : Texture2D
-
-enum SpellStats{
+enum SpellStats {
 	MOVESPEED,
 	START_DURATION,
 	ON_HIT_DAMAGE,
@@ -11,29 +9,79 @@ enum SpellStats{
 	LIFETIME,
 }
 
-@export var stats : Dictionary[SpellStats,Variant]={
-	SpellStats.MOVESPEED:0.0,
-	SpellStats.START_DURATION:0.0,
-	SpellStats.ON_HIT_DAMAGE:0,
-	SpellStats.CAST_COST:0,
-	SpellStats.LIFETIME:0.0
+var can_pierce: bool = false
+
+var pierce_count: int = 0
+
+var caster: Player
+
+@export var stats: Dictionary[SpellStats, Variant] = {
+	SpellStats.MOVESPEED: 0.0,
+	SpellStats.START_DURATION: 0.0,
+	SpellStats.ON_HIT_DAMAGE: 0,
+	SpellStats.CAST_COST: 0,
+	SpellStats.LIFETIME: 0.0,
 }
 
-var prefixes : Array
+var player_direction: int = 0
 
-var player_direction : int = 0
 
-# Called when the node enters the scene tree for the first time.
+func setup(_player_dir: int, _components: Array[SpellComponent], _caster: Player) -> void:
+	player_direction = _player_dir
+	caster = _caster
+	components = _components
+	move_spell(Vector2i.RIGHT * player_direction)
+
+
+@export var components: Array[SpellComponent]
+var _active_components: Array[SpellComponent] = []
+
+
 func _ready() -> void:
-	
+	for component in components:
+		var copy: SpellComponent = component.duplicate()
+		_active_components.append(copy)
 	await get_tree().create_timer(stats[SpellStats.START_DURATION]).timeout
-	move_spell(Vector2i.RIGHT*player_direction)
+	for component in _active_components:
+		component.on_cast(self)
 	pass # Replace with function body.
 
-func move_spell(_pos:Vector2i):
-	pass
+
+func move_spell(_move_vector: Vector2i):
+	velocity = _move_vector * stats[SpellStats.MOVESPEED]
+
+
+func _physics_process(delta: float) -> void:
+	print(velocity)
+	move_and_slide()
+
 
 #region For your code
+
+func on_spell_collision(_spell: RuntimeSpellParent):
+	if (can_pierce):
+		if (pierce_count > 0):
+			pierce_count -= 1
+		else:
+			trigger_spell(_spell)
+	else:
+		trigger_spell(_spell)
+
+
+func on_player_collision(_player: Player):
+	print(_player.name)
+	if (_player != caster):
+		trigger_spell(_player)
+	pass
+
+
+func trigger_spell(_target: Node2D):
+	for component in _active_components:
+		component.on_hit(self, _target)
+
+	queue_free()
+	pass
+
 
 ## Adds [param amount] to [param stat], using the function that matches the type
 ## the stat has in [member stats]. Use a negative amount to subtract.
@@ -51,8 +99,10 @@ func change_stats(stat: SpellStats, amount: Variant) -> Variant:
 	var amount_fits: bool = amount_type == stat_type \
 			or (stat_type == TYPE_FLOAT and amount_type == TYPE_INT)
 	if not amount_fits:
-		push_error("Can't add a %s to %s, which is a %s." % [
-				type_string(amount_type), SpellStats.find_key(stat), type_string(stat_type)])
+		push_error(
+			"Can't add a %s to %s, which is a %s."
+			% [type_string(amount_type), SpellStats.find_key(stat), type_string(stat_type)]
+		)
 		return null
 
 	match stat_type:
@@ -61,8 +111,10 @@ func change_stats(stat: SpellStats, amount: Variant) -> Variant:
 		TYPE_FLOAT:
 			return change_float_stat(stat, amount)
 		_:
-			push_error("%s is a %s, which has no change function." % [
-					SpellStats.find_key(stat), type_string(stat_type)])
+			push_error(
+				"%s is a %s, which has no change function."
+				% [SpellStats.find_key(stat), type_string(stat_type)]
+			)
 			return null
 
 
@@ -87,6 +139,7 @@ func change_float_stat(stat: SpellStats, amount: float) -> float:
 
 #endregion
 
+
 #region Internal
 
 ## Returns true if [param stat] holds a value of [param expected_type]; otherwise logs an error.
@@ -94,8 +147,10 @@ func _stat_has_type(stat: SpellStats, expected_type: int) -> bool:
 	var stat_type: int = typeof(stats.get(stat))
 	if stat_type == expected_type:
 		return true
-	push_error("%s is a %s, not a %s." % [
-			SpellStats.find_key(stat), type_string(stat_type), type_string(expected_type)])
+	push_error(
+		"%s is a %s, not a %s."
+		% [SpellStats.find_key(stat), type_string(stat_type), type_string(expected_type)]
+	)
 	return false
 
 #endregion

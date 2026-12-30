@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://rxhajywkxwn0"]
+
+[ext_resource type="Texture2D" uid="uid://cxiumofn7wtj3" path="res://Visual/Sprites/Spells/Ball_spell.png" id="1_w446i"]
+[ext_resource type="Script" uid="uid://drmpes7jenic5" path="res://Scripts/Spell System/ball_spell.gd" id="1_x4rxa"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_d3bs0"]
+radius = 4.0
+
+[node name="Ball Spell" type="CharacterBody2D" unique_id=653888836]
+collision_layer = 2
+script = ExtResource("1_x4rxa")
+stats = Dictionary[int, Variant]({
+0: 5.0,
+1: 0.0,
+2: 3,
+3: 1,
+4: -1.0
+})
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=851100701]
+shape = SubResource("CircleShape2D_d3bs0")
+
+[node name="Visual" type="Sprite2D" parent="." unique_id=1658307882]
+texture = ExtResource("1_w446i")
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1472461402]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=385411743]
+shape = SubResource("CircleShape2D_d3bs0")
+
+[connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]
