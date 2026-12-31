@@ -15,6 +15,13 @@ layout_mode = 2
 unique_name_in_owner = true
 layout_mode = 2
 
+[node name="CollapseButton" type="Button" parent="Columns"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(28, 0)
+layout_mode = 2
+theme_type_variation = &"FlatButton"
+icon_alignment = 1
+
 [node name="DoneCheck" type="CheckBox" parent="Columns"]
 unique_name_in_owner = true
 layout_mode = 2
@@ -24,6 +31,8 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
+tooltip_text = "Drag onto another task to make it a subtask, or onto empty space to move it to the top level"
+mouse_filter = 1
 theme_override_constants/separation = 0
 
 [node name="TitleLabel" type="Label" parent="Columns/TextBox"]
@@ -33,13 +42,13 @@ mouse_filter = 2
 text = "Task title"
 autowrap_mode = 3
 
-[node name="NotesLabel" type="Label" parent="Columns/TextBox"]
+[node name="TagLabel" type="Label" parent="Columns"]
 unique_name_in_owner = true
-modulate = Color(1, 1, 1, 0.6)
+modulate = Color(0.55, 0.8, 1, 1)
 layout_mode = 2
 mouse_filter = 1
-text = "Notes"
-text_overrun_behavior = 3
+tooltip_text = "Tag"
+text = "art"
 
 [node name="ProgressLabel" type="Label" parent="Columns"]
 unique_name_in_owner = true
@@ -66,6 +75,7 @@ tooltip_text = "Delete this task and its subtasks"
 theme_type_variation = &"FlatButton"
 text = "Delete"
 
+[connection signal="pressed" from="Columns/CollapseButton" to="." method="_on_collapse_button_pressed"]
 [connection signal="toggled" from="Columns/DoneCheck" to="." method="_on_done_check_toggled"]
 [connection signal="gui_input" from="Columns/TextBox" to="." method="_on_text_box_gui_input"]
 [connection signal="pressed" from="Columns/AddSubtaskButton" to="." method="_on_add_subtask_button_pressed"]

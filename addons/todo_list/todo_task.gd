@@ -16,8 +16,8 @@ extends RefCounted
 var id: String = ""
 ## The one-line text shown in the list.
 var title: String = ""
-## Optional longer text.
-var notes: String = ""
+## An optional word or two for grouping tasks, such as "art" or "bug".
+var tag: String = ""
 ## Whether the task is finished.
 var done: bool = false
 ## The tasks that must be finished before this one can be.
@@ -46,7 +46,7 @@ func _to_data() -> Dictionary:
 	return {
 		"id": id,
 		"title": title,
-		"notes": notes,
+		"tag": tag,
 		"done": done,
 		"subtasks": subtasks.map(func(subtask: TodoTask) -> Dictionary: return subtask._to_data()),
 	}
@@ -59,7 +59,7 @@ static func _from_data(data: Dictionary) -> TodoTask:
 	if task.id.is_empty():
 		task.id = _make_id()
 	task.title = str(data.get("title", "Untitled"))
-	task.notes = str(data.get("notes", ""))
+	task.tag = str(data.get("tag", ""))
 	task.done = data.get("done", false) == true
 	var saved_subtasks: Variant = data.get("subtasks", [])
 	if saved_subtasks is Array:

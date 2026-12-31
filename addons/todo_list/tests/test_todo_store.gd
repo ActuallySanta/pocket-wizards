@@ -1,5 +1,5 @@
 extends SceneTree
-## Headless tests for [TodoStore]. Prints each failure, and exits with code 1 if
+## Headless tests for [TodoStore] and [TodoFilter]. Prints each failure, and exits with code 1 if
 ## there are any. Run it in a scratch copy of the project, after --import:
 ## [codeblock]
 ## godot --headless --script res://addons/todo_list/tests/test_todo_store.gd
@@ -17,8 +17,10 @@ func _initialize() -> void:
 	_test_editing_and_moving()
 	_test_deleting()
 	_test_saving_and_loading()
+	_test_old_files()
 	_test_unreadable_files()
 	_test_undo_snapshots()
+	_test_filtering()
 	DirAccess.remove_absolute(_TEST_PATH)
 	print("Todo store: %d checks, %d failed" % [_check_count, _failure_count])
 	quit(1 if _failure_count > 0 else 0)
@@ -43,11 +45,11 @@ func _make_store(file_text: String = "") -> TodoStore:
 
 func _test_adding() -> void:
 	var store := _make_store()
-	var parent := store.add_task("  Menu  ", " note ")
+	var parent := store.add_task("  Menu  ", " ui ")
 	var child := store.add_task("Logo", "", parent)
 	var grandchild := store.add_task("Sketch", "", child)
 	_check(store.find_task(parent).title == "Menu", "titles are trimmed")
-	_check(store.find_task(parent).notes == "note", "notes are trimmed")
+	_check(store.find_task(parent).tag == "ui", "tags are trimmed")
 	_check(store.get_parent_id(grandchild) == child, "subtasks nest to any depth")
 	_check(store.get_parent_id(parent) == "", "top-level tasks have no parent")
 	_check(store.add_task("   ") == "", "blank titles are refused")
@@ -81,16 +83,19 @@ func _test_editing_and_moving() -> void:
 	var first := store.add_task("First")
 	var child := store.add_task("Child", "", first)
 	var second := store.add_task("Second")
-	_check(not store.edit_task(first, "First", "", child), "a task can't move inside its own subtask")
-	_check(not store.edit_task(first, "First", "", first), "a task can't move inside itself")
-	_check(not store.edit_task(first, " ", "", ""), "a title can't be edited to blank")
+	_check(not store.move_task(first, child), "a task can't move inside its own subtask")
+	_check(not store.move_task(first, first), "a task can't move inside itself")
+	_check(not store.edit_task(first, " ", ""), "a title can't be edited to blank")
 	store.set_task_done(second, true)
-	_check(store.edit_task(child, "Renamed", "n", second), "a task can move to another parent")
+	_check(not store.can_move_task(child, first), "a task can't move to where it already is")
+	_check(store.edit_task(child, "Renamed", "art"), "a title and tag can be edited")
+	_check(store.find_task(child).tag == "art", "the new tag is kept")
+	_check(store.move_task(child, second), "a task can move to another parent")
 	_check(store.get_parent_id(child) == second and store.find_task(child).title == "Renamed",
-			"moving keeps the id and applies the edit")
+			"moving keeps the id and title")
 	_check(not store.find_task(second).done, "receiving an open subtask reopens the parent")
 	_check(store.find_task(first).subtasks.is_empty(), "the old parent loses the task")
-	_check(store.edit_task(child, "Renamed", "", ""), "a subtask can move to the top level")
+	_check(store.move_task(child, ""), "a subtask can move to the top level")
 	_check(store.tasks.size() == 3, "the top level gains the task")
 
 
@@ -105,7 +110,7 @@ func _test_deleting() -> void:
 
 func _test_saving_and_loading() -> void:
 	var store := _make_store()
-	var parent := store.add_task("Hechizo ñ \"quoted\"", "two\nlines")
+	var parent := store.add_task("Hechizo ñ \"quoted\"", "ui")
 	var child := store.add_task("Child", "", parent)
 	store.set_task_done(child, true)
 	_check(store.save_file(), "the file saves")
@@ -122,6 +127,14 @@ func _test_saving_and_loading() -> void:
 	_check(not store.tasks[0].done, "a done task with open subtasks loads as open")
 
 
+func _test_old_files() -> void:
+	var store := _make_store('{"version": 1, "tasks": [{"id": "a", "title": "Old", "notes": "n", "done": true}]}')
+	_check(store.load_error.is_empty() and store.find_task("a").done, "version 1 files still load")
+	_check(store.save_file(), "version 1 files can be saved")
+	_check(store.to_data().version == 2 and not "notes" in FileAccess.get_file_as_string(_TEST_PATH),
+			"saving writes the current version")
+
+
 func _test_unreadable_files() -> void:
 	for text: String in ["<<<<<<< HEAD\n{}", "[]", '{"tasks": 3}', '{"version": 99, "tasks": []}']:
 		var store := _make_store(text)
@@ -129,6 +142,20 @@ func _test_unreadable_files() -> void:
 		store.add_task("New")
 		_check(not store.save_file(), "refuses to save over: " + text)
 		_check(FileAccess.get_file_as_string(_TEST_PATH) == text, "leaves the file alone: " + text)
+
+
+func _test_filtering() -> void:
+	var store := _make_store()
+	var menu := store.add_task("Menu", "ui")
+	var logo := store.add_task("Logo", "art", menu)
+	var music := store.add_task("Music")
+	_check(TodoFilter.get_tags(store.tasks) == PackedStringArray(["art", "ui"]), "tags are listed once, sorted")
+	_check(TodoFilter.is_shown(store.find_task(music), "", false), "no filter shows untagged tasks")
+	_check(TodoFilter.is_shown(store.find_task(menu), "art", false), "parents of a match are shown")
+	_check(not TodoFilter.is_shown(store.find_task(logo), "ui", false), "subtasks need the tag themselves")
+	_check(not TodoFilter.is_shown(store.find_task(music), "art", false), "other tasks are hidden")
+	store.set_task_done(logo, true)
+	_check(not TodoFilter.is_shown(store.find_task(menu), "art", true), "hiding finished tasks also hides matches")
 
 
 func _test_undo_snapshots() -> void:

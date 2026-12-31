@@ -1,7 +1,14 @@
-[gd_scene load_steps=3 format=3 uid="uid://btd8l1stt4b01"]
+[gd_scene load_steps=4 format=3 uid="uid://btd8l1stt4b01"]
 
 [ext_resource type="Script" path="res://addons/todo_list/todo_tab.gd" id="1"]
 [ext_resource type="PackedScene" uid="uid://btd8l1str0w03" path="res://addons/todo_list/todo_row.tscn" id="2"]
+
+[sub_resource type="StyleBoxFlat" id="PinnedBackground"]
+resource_local_to_scene = true
+content_margin_bottom = 4.0
+shadow_color = Color(0, 0, 0, 0.35)
+shadow_size = 4
+shadow_offset = Vector2(0, 4)
 
 [node name="TodoTab" type="MarginContainer"]
 anchors_preset = 15
@@ -40,6 +47,11 @@ text = "1 of 3 done"
 layout_mode = 2
 size_flags_horizontal = 3
 
+[node name="TagOption" type="OptionButton" parent="Layout/Toolbar"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Show only tasks with this tag"
+
 [node name="HideDoneCheck" type="CheckButton" parent="Layout/Toolbar"]
 unique_name_in_owner = true
 layout_mode = 2
@@ -59,15 +71,45 @@ layout_mode = 2
 text = "Nothing to do yet."
 horizontal_alignment = 1
 
-[node name="Scroll" type="ScrollContainer" parent="Layout"]
+[node name="ListArea" type="Control" parent="Layout"]
+clip_contents = true
 layout_mode = 2
 size_flags_vertical = 3
-horizontal_scroll_mode = 0
+mouse_filter = 1
 
-[node name="RowList" type="VBoxContainer" parent="Layout/Scroll"]
+[node name="Scroll" type="ScrollContainer" parent="Layout/ListArea"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 2
+
+[node name="RowList" type="VBoxContainer" parent="Layout/ListArea/Scroll"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 
+[node name="PinnedPanel" type="PanelContainer" parent="Layout/ListArea"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_right = -18.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("PinnedBackground")
+
+[node name="PinnedList" type="VBoxContainer" parent="Layout/ListArea/PinnedPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+
 [connection signal="pressed" from="Layout/Toolbar/AddButton" to="." method="_on_add_button_pressed"]
 [connection signal="toggled" from="Layout/Toolbar/HideDoneCheck" to="." method="_on_hide_done_check_toggled"]
+[connection signal="item_selected" from="Layout/Toolbar/TagOption" to="." method="_on_tag_option_item_selected"]
+[connection signal="resized" from="Layout/ListArea/Scroll/RowList" to="." method="_update_pinned"]
+[connection signal="gui_input" from="Layout/ListArea/PinnedPanel" to="." method="_on_pinned_panel_gui_input"]
+[connection signal="minimum_size_changed" from="Layout/ListArea/PinnedPanel" to="." method="_on_pinned_panel_minimum_size_changed"]

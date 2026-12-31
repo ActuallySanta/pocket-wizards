@@ -8,7 +8,7 @@ extends RefCounted
 ## var store := TodoStore.new()
 ## store.load_file()
 ## var menu_id := store.add_task("Main menu")
-## store.add_task("Draw the logo", "", menu_id)
+## store.add_task("Draw the logo", "art", menu_id)
 ## store.save_file()
 ## [/codeblock]
 ## Changes stay in memory until [method save_file] is called.
@@ -32,38 +32,47 @@ var load_error: String = ""
 
 
 ## Adds an unfinished task at the end of its list and returns its id, or "" if
-## [param title] is blank or the parent doesn't exist. [param parent_id] is the
-## task it's a subtask of ("" for top level). Reopens the tasks above it.
-func add_task(title: String, notes: String = "", parent_id: String = "") -> String:
+## [param title] is blank or the parent doesn't exist. [param tag] is optional.
+## [param parent_id] is the task it's a subtask of ("" for top level). Reopens the
+## tasks above it.
+func add_task(title: String, tag: String = "", parent_id: String = "") -> String:
 	var clean_title := title.strip_edges()
 	if clean_title.is_empty() or (parent_id != "" and find_task(parent_id) == null):
 		return ""
 	var task := TodoTask.new()
 	task.id = TodoTask._make_id()
 	task.title = clean_title
-	task.notes = notes.strip_edges()
+	task.tag = tag.strip_edges()
 	_get_siblings(parent_id).append(task)
 	_reopen_from(parent_id)
 	changed.emit()
 	return task.id
 
 
-## Changes a task's text and which task it belongs to. Moving it puts it at the
-## end of the new parent's list. Returns false, changing nothing, if the title
-## is blank, a task doesn't exist, or the new parent is inside the task itself.
-func edit_task(task_id: String, title: String, notes: String, parent_id: String) -> bool:
+## Changes a task's title and tag. Returns false, changing nothing, if the title
+## is blank or the task doesn't exist.
+func edit_task(task_id: String, title: String, tag: String) -> bool:
 	var task := find_task(task_id)
 	var clean_title := title.strip_edges()
-	if task == null or clean_title.is_empty() or not can_move_task(task_id, parent_id):
+	if task == null or clean_title.is_empty():
 		return false
 	task.title = clean_title
-	task.notes = notes.strip_edges()
-	var old_parent_id := get_parent_id(task_id)
-	if parent_id != old_parent_id:
-		_get_siblings(old_parent_id).erase(task)
-		_get_siblings(parent_id).append(task)
-		if not task.done:
-			_reopen_from(parent_id)
+	task.tag = tag.strip_edges()
+	changed.emit()
+	return true
+
+
+## Makes a task a subtask of [param parent_id] ("" for the top level), at the end
+## of its list. An unfinished task reopens the tasks above its new place. Returns
+## false, changing nothing, if [method can_move_task] says no.
+func move_task(task_id: String, parent_id: String) -> bool:
+	if not can_move_task(task_id, parent_id):
+		return false
+	var task := find_task(task_id)
+	_get_siblings(get_parent_id(task_id)).erase(task)
+	_get_siblings(parent_id).append(task)
+	if not task.done:
+		_reopen_from(parent_id)
 	changed.emit()
 	return true
 
@@ -103,9 +112,11 @@ func get_parent_id(task_id: String) -> String:
 	return "" if path.size() < 2 else path[-2].id
 
 
-## Returns whether a task may become a subtask of [param parent_id]. It can't go
-## inside itself or one of its own subtasks.
+## Returns whether a task can move under [param parent_id] ("" for the top
+## level). It can't go inside itself or its own subtasks, or where it already is.
 func can_move_task(task_id: String, parent_id: String) -> bool:
+	if find_task(task_id) == null or get_parent_id(task_id) == parent_id:
+		return false
 	if parent_id == "":
 		return true
 	var parent_path := _find_path(parent_id, tasks)
@@ -178,13 +189,20 @@ func restore_data(data: Dictionary, token: int) -> void:
 #region Internal
 
 # Raise this by one whenever the saved format changes, and add a step below.
-const _FILE_VERSION := 1
+const _FILE_VERSION := 2
 
 # Step 0 turns version 1 data into version 2, step 1 turns 2 into 3, and so on.
 # Each step takes the file's Dictionary and returns the upgraded one.
-static var _migration_steps: Array[Callable] = []
+static var _migration_steps: Array[Callable] = [_upgrade_to_version_2]
 
 var _last_file_text: String = ""
+
+
+# Version 2 replaced notes with an optional tag. Notes are dropped, and the tag
+# gets its default when the task is read.
+static func _upgrade_to_version_2(data: Dictionary) -> Dictionary:
+	data["version"] = 2
+	return data
 
 
 func _read_text() -> String:
