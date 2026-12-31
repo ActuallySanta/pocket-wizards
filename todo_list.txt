@@ -53,7 +53,7 @@
 					"id": "d05c3765a308c752",
 					"title": "Speedy",
 					"tag": "",
-					"done": false,
+					"done": true,
 					"subtasks": []
 				},
 				{
@@ -67,7 +67,7 @@
 					"id": "a83163ea1bce92df",
 					"title": "Charging",
 					"tag": "",
-					"done": false,
+					"done": true,
 					"subtasks": []
 				}
 			]

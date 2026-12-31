@@ -23,8 +23,6 @@ func setup(_player_dir: int, _components: Array[SpellComponent], _caster: Player
 		if component.stat_mods:
 			stats.add(component.stat_mods)
 
-	move_spell(Vector2i.RIGHT * player_direction)
-
 
 @export var components: Array[SpellComponent]
 var _active_components: Array[SpellComponent] = []
@@ -34,7 +32,9 @@ func _ready() -> void:
 	for component in components:
 		var copy: SpellComponent = component.duplicate()
 		_active_components.append(copy)
+
 	await get_tree().create_timer(stats.start_duration).timeout
+	move_spell(Vector2i.RIGHT * player_direction)
 	for component in _active_components:
 		component.on_cast(self)
 	pass # Replace with function body.

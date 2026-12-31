@@ -17,8 +17,6 @@ extends Resource
 @export var start_duration: float = 0.0
 ## Damage dealt when the spell hits.
 @export var on_hit_damage: int = 0
-## What the spell costs to cast.
-@export var cast_cost: int = 0
 ## How long the spell lasts, in seconds.
 @export var lifetime: float = 0.0
 
