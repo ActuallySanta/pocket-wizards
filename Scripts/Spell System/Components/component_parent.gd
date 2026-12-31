@@ -4,6 +4,8 @@ extends Resource
 @export var name: String
 @export var cost: int
 
+@export var stat_mods: SpellStatBlock
+
 
 func on_cast(_spell: RuntimeSpellParent) -> void:
 	pass
