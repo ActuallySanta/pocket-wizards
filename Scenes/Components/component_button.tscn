@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://t5os3jvuwvpc"]
+
+[ext_resource type="Theme" uid="uid://bp1qktw3htmys" path="res://Themes/menu_theme.tres" id="1_menu_t"]
+[ext_resource type="Script" uid="uid://0360e4fywbjd" path="res://Scripts/Components/component_button.gd" id="2_compon"]
+
+[node name="ComponentButton" type="Button" unique_id=452321433]
+custom_minimum_size = Vector2(0, 116)
+size_flags_horizontal = 3
+mouse_filter = 1
+theme = ExtResource("1_menu_t")
+theme_type_variation = &"ComponentToggle"
+toggle_mode = true
+text = "Component"
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+script = ExtResource("2_compon")

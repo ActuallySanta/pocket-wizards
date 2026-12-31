@@ -12,7 +12,7 @@ A game made in Godot 4.8. The project is an empty starting point for now.
    ```
 
 3. Open Godot, choose **Import**, and select `project.godot`.
-4. Press **F5** (Run Project). The main scene is `Scenes/main.tscn`.
+4. Press **F5** (Run Project). The main scene is `Scenes/Menus/menus.tscn`. To test spells, open `Scenes/main.tscn` and press **F6**.
 
 The window starts in portrait (720 x 1280), like a phone.
 

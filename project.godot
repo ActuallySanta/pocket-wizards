@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Pocket Wizards"
-run/main_scene="uid://ccvci70mi8ou6"
+run/main_scene="uid://unm5c32ml7kp"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
 

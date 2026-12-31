@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://byrrv7wufpyqs"]
+
+[ext_resource type="Theme" uid="uid://bp1qktw3htmys" path="res://Themes/menu_theme.tres" id="1_menu_t"]
+[ext_resource type="Script" uid="uid://0rcm3jm8yrv3" path="res://Scripts/Menus/Main Menu/main_menu.gd" id="2_main_m"]
+[ext_resource type="Script" uid="uid://bngehjhda07lr" path="res://Scripts/Components/build_info_label.gd" id="3_build_"]
+
+[node name="MainMenu" type="Control" unique_id=851418595]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_menu_t")
+script = ExtResource("2_main_m")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1492521564]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=279366936]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 64
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 48
+
+[node name="Content" type="VBoxContainer" parent="Margin" unique_id=610153621]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Logo" type="TextureRect" parent="Margin/Content" unique_id=1554736607]
+custom_minimum_size = Vector2(0, 384)
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PlaceholderTitle" type="Label" parent="Margin/Content/Logo" unique_id=2017224491]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"HeaderLabel"
+text = "Pocket Wizards"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlayOnlineButton" type="Button" parent="Margin/Content" unique_id=1623937012]
+custom_minimum_size = Vector2(0, 112)
+layout_mode = 2
+text = "Play Online"
+expand_icon = true
+theme_override_constants/icon_max_width = 64
+
+[node name="CreateSpellButton" type="Button" parent="Margin/Content" unique_id=521208640]
+custom_minimum_size = Vector2(0, 112)
+layout_mode = 2
+text = "Create Spell"
+expand_icon = true
+theme_override_constants/icon_max_width = 64
+
+[node name="BuildDeckButton" type="Button" parent="Margin/Content" unique_id=1824674684]
+custom_minimum_size = Vector2(0, 112)
+layout_mode = 2
+text = "Build Deck"
+expand_icon = true
+theme_override_constants/icon_max_width = 64
+
+[node name="Spacer" type="Control" parent="Margin/Content" unique_id=73367993]
+custom_minimum_size = Vector2(0, 96)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="BuildLabel" type="Label" parent="Margin/Content" unique_id=30675509]
+layout_mode = 2
+theme_type_variation = &"SmallLabel"
+text = "Build {build}"
+horizontal_alignment = 1
+script = ExtResource("3_build_")
+
+[connection signal="pressed" from="Margin/Content/PlayOnlineButton" to="." method="_on_play_online_button_pressed"]
+[connection signal="pressed" from="Margin/Content/CreateSpellButton" to="." method="_on_create_spell_button_pressed"]
+[connection signal="pressed" from="Margin/Content/BuildDeckButton" to="." method="_on_build_deck_button_pressed"]

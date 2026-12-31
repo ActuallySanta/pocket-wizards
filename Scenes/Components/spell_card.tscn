@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://bar1gm7jkc5c8"]
+
+[ext_resource type="Theme" uid="uid://bp1qktw3htmys" path="res://Themes/menu_theme.tres" id="1_menu_t"]
+[ext_resource type="Script" uid="uid://b6r78uyukvbs4" path="res://Scripts/Components/spell_card.gd" id="2_spell_"]
+
+[node name="SpellCard" type="Button" unique_id=226427405]
+custom_minimum_size = Vector2(192, 256)
+mouse_filter = 1
+theme = ExtResource("1_menu_t")
+theme_type_variation = &"CardButton"
+toggle_mode = true
+script = ExtResource("2_spell_")
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=1654865408]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Content" type="VBoxContainer" parent="Margin" unique_id=1711053804]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="CostLabel" type="Label" parent="Margin/Content" unique_id=1063160805]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SmallLabel"
+text = "0"
+horizontal_alignment = 2
+
+[node name="Sprite" type="TextureRect" parent="Margin/Content" unique_id=1879553734]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NameLabel" type="Label" parent="Margin/Content" unique_id=482823039]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 62)
+layout_mode = 2
+theme_type_variation = &"SmallLabel"
+text = "Spell Name"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+text_overrun_behavior = 3
+max_lines_visible = 2

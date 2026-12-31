@@ -1,0 +1,284 @@
+[gd_scene format=3 uid="uid://bynnvy1f1ro3j"]
+
+[ext_resource type="Theme" uid="uid://bp1qktw3htmys" path="res://Themes/menu_theme.tres" id="1_menu_t"]
+[ext_resource type="Script" uid="uid://bfl1kugcncb8" path="res://Scripts/Menus/Spell Building/spell_building_menu.gd" id="2_spell_"]
+[ext_resource type="PackedScene" uid="uid://rxhajywkxwn0" path="res://Scenes/ball_spell.tscn" id="3_ball_s"]
+[ext_resource type="PackedScene" uid="uid://t5os3jvuwvpc" path="res://Scenes/Components/component_button.tscn" id="4_compon"]
+[ext_resource type="Resource" uid="uid://dh3mk1lkmxls3" path="res://Resources/Components/speedy_component.tres" id="5_speedy"]
+[ext_resource type="Resource" uid="uid://bymb5stcymku" path="res://Resources/Components/charging_component.tres" id="6_chargi"]
+
+[node name="Spell Building Menu" type="Control" unique_id=1488543549]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_menu_t")
+script = ExtResource("2_spell_")
+base_spell_scene = ExtResource("3_ball_s")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1305957920]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=1112747629]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 64
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 48
+
+[node name="Content" type="VBoxContainer" parent="Margin" unique_id=942252885]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="NameEdit" type="LineEdit" parent="Margin/Content" unique_id=779429625]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+placeholder_text = "Spell Name"
+alignment = 1
+max_length = 20
+
+[node name="SpellInfo" type="HBoxContainer" parent="Margin/Content" unique_id=82993489]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="SpritePanel" type="PanelContainer" parent="Margin/Content/SpellInfo" unique_id=1343337381]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+
+[node name="SpellSprite" type="TextureRect" parent="Margin/Content/SpellInfo/SpritePanel" unique_id=990640162]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StatsPanel" type="PanelContainer" parent="Margin/Content/SpellInfo" unique_id=64001766]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Stats" type="GridContainer" parent="Margin/Content/SpellInfo/StatsPanel" unique_id=1278951539]
+layout_mode = 2
+columns = 2
+
+[node name="CostName" type="Label" parent="Margin/Content/SpellInfo/StatsPanel/Stats" unique_id=174956313]
+layout_mode = 2
+text = "Cost"
+theme_type_variation = &"SmallLabel"
+size_flags_horizontal = 3
+
+[node name="CostValue" type="Label" parent="Margin/Content/SpellInfo/StatsPanel/Stats" unique_id=653898835]
+layout_mode = 2
+text = "0"
+unique_name_in_owner = true
+theme_type_variation = &"SmallLabel"
+horizontal_alignment = 2
+
+[node name="DamageName" type="Label" parent="Margin/Content/SpellInfo/StatsPanel/Stats" unique_id=1149530750]
+layout_mode = 2
+text = "Damage"
+theme_type_variation = &"SmallLabel"
+size_flags_horizontal = 3
+
+[node name="DamageValue" type="Label" parent="Margin/Content/SpellInfo/StatsPanel/Stats" unique_id=2095491820]
+layout_mode = 2
+text = "0"
+unique_name_in_owner = true
+theme_type_variation = &"SmallLabel"
+horizontal_alignment = 2
+
+[node name="SpeedName" type="Label" parent="Margin/Content/SpellInfo/StatsPanel/Stats" unique_id=75063764]
+layout_mode = 2
+text = "Speed"
+theme_type_variation = &"SmallLabel"
+size_flags_horizontal = 3
+
+[node name="SpeedValue" type="Label" parent="Margin/Content/SpellInfo/StatsPanel/Stats" unique_id=1771516274]
+layout_mode = 2
+text = "0"
+unique_name_in_owner = true
+theme_type_variation = &"SmallLabel"
+horizontal_alignment = 2
+
+[node name="StartDelayName" type="Label" parent="Margin/Content/SpellInfo/StatsPanel/Stats" unique_id=270629943]
+layout_mode = 2
+text = "Start Delay"
+theme_type_variation = &"SmallLabel"
+size_flags_horizontal = 3
+
+[node name="StartDelayValue" type="Label" parent="Margin/Content/SpellInfo/StatsPanel/Stats" unique_id=1680072113]
+layout_mode = 2
+text = "0"
+unique_name_in_owner = true
+theme_type_variation = &"SmallLabel"
+horizontal_alignment = 2
+
+[node name="LifetimeName" type="Label" parent="Margin/Content/SpellInfo/StatsPanel/Stats" unique_id=1326067866]
+layout_mode = 2
+text = "Lifetime"
+theme_type_variation = &"SmallLabel"
+size_flags_horizontal = 3
+
+[node name="LifetimeValue" type="Label" parent="Margin/Content/SpellInfo/StatsPanel/Stats" unique_id=1366108538]
+layout_mode = 2
+text = "0"
+unique_name_in_owner = true
+theme_type_variation = &"SmallLabel"
+horizontal_alignment = 2
+
+[node name="PierceName" type="Label" parent="Margin/Content/SpellInfo/StatsPanel/Stats" unique_id=1894485202]
+layout_mode = 2
+text = "Pierce"
+theme_type_variation = &"SmallLabel"
+size_flags_horizontal = 3
+
+[node name="PierceValue" type="Label" parent="Margin/Content/SpellInfo/StatsPanel/Stats" unique_id=246404476]
+layout_mode = 2
+text = "0"
+unique_name_in_owner = true
+theme_type_variation = &"SmallLabel"
+horizontal_alignment = 2
+
+[node name="HealthName" type="Label" parent="Margin/Content/SpellInfo/StatsPanel/Stats" unique_id=1665575455]
+layout_mode = 2
+text = "Health"
+theme_type_variation = &"SmallLabel"
+size_flags_horizontal = 3
+
+[node name="HealthValue" type="Label" parent="Margin/Content/SpellInfo/StatsPanel/Stats" unique_id=777017366]
+layout_mode = 2
+text = "0"
+unique_name_in_owner = true
+theme_type_variation = &"SmallLabel"
+horizontal_alignment = 2
+
+[node name="ComponentPanel" type="PanelContainer" parent="Margin/Content" unique_id=1610528324]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Content" type="VBoxContainer" parent="Margin/Content/ComponentPanel" unique_id=1956582913]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Margin/Content/ComponentPanel/Content" unique_id=465937088]
+layout_mode = 2
+text = "Components"
+
+[node name="Scroll" type="ScrollContainer" parent="Margin/Content/ComponentPanel/Content" unique_id=1326602335]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="ComponentButtons" type="GridContainer" parent="Margin/Content/ComponentPanel/Content/Scroll" unique_id=1384869570]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+columns = 3
+
+[node name="ExplodingButton" parent="Margin/Content/ComponentPanel/Content/Scroll/ComponentButtons" unique_id=59044136 instance=ExtResource("4_compon")]
+layout_mode = 2
+text = "Exploding"
+
+[node name="BurningButton" parent="Margin/Content/ComponentPanel/Content/Scroll/ComponentButtons" unique_id=1569140501 instance=ExtResource("4_compon")]
+layout_mode = 2
+text = "Burning"
+
+[node name="PiercingButton" parent="Margin/Content/ComponentPanel/Content/Scroll/ComponentButtons" unique_id=449731536 instance=ExtResource("4_compon")]
+layout_mode = 2
+text = "Piercing"
+
+[node name="ToxicButton" parent="Margin/Content/ComponentPanel/Content/Scroll/ComponentButtons" unique_id=375684534 instance=ExtResource("4_compon")]
+layout_mode = 2
+text = "Toxic"
+
+[node name="RepeatingButton" parent="Margin/Content/ComponentPanel/Content/Scroll/ComponentButtons" unique_id=1404645132 instance=ExtResource("4_compon")]
+layout_mode = 2
+text = "Repeating"
+
+[node name="SturdyButton" parent="Margin/Content/ComponentPanel/Content/Scroll/ComponentButtons" unique_id=1345599175 instance=ExtResource("4_compon")]
+layout_mode = 2
+text = "Sturdy"
+
+[node name="SpeedyButton" parent="Margin/Content/ComponentPanel/Content/Scroll/ComponentButtons" unique_id=1356145458 instance=ExtResource("4_compon")]
+layout_mode = 2
+text = "Speedy"
+component = ExtResource("5_speedy")
+effect_text = "Travels faster."
+
+[node name="ReflectingButton" parent="Margin/Content/ComponentPanel/Content/Scroll/ComponentButtons" unique_id=294945072 instance=ExtResource("4_compon")]
+layout_mode = 2
+text = "Reflecting"
+
+[node name="ChargingButton" parent="Margin/Content/ComponentPanel/Content/Scroll/ComponentButtons" unique_id=1064759614 instance=ExtResource("4_compon")]
+layout_mode = 2
+text = "Charging"
+component = ExtResource("6_chargi")
+effect_text = "Takes longer to start, but hits harder."
+
+[node name="EffectsPanel" type="PanelContainer" parent="Margin/Content" unique_id=1141529351]
+custom_minimum_size = Vector2(0, 176)
+layout_mode = 2
+
+[node name="Content" type="VBoxContainer" parent="Margin/Content/EffectsPanel" unique_id=1215563338]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Margin/Content/EffectsPanel/Content" unique_id=1681709107]
+layout_mode = 2
+text = "Effects"
+
+[node name="Scroll" type="ScrollContainer" parent="Margin/Content/EffectsPanel/Content" unique_id=1878104226]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="EffectsLabel" type="Label" parent="Margin/Content/EffectsPanel/Content/Scroll" unique_id=294926624]
+layout_mode = 2
+text = "No effects yet"
+unique_name_in_owner = true
+size_flags_horizontal = 3
+theme_type_variation = &"SmallLabel"
+autowrap_mode = 3
+
+[node name="SavedLabel" type="Label" parent="Margin/Content" unique_id=1242521612]
+layout_mode = 2
+text = "Spell saved!"
+unique_name_in_owner = true
+visible = false
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="Margin/Content" unique_id=1531545383]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="BackButton" type="Button" parent="Margin/Content/Buttons" unique_id=1574953553]
+custom_minimum_size = Vector2(0, 88)
+layout_mode = 2
+text = "Go Back"
+size_flags_horizontal = 3
+
+[node name="SaveButton" type="Button" parent="Margin/Content/Buttons" unique_id=42830000]
+custom_minimum_size = Vector2(0, 88)
+layout_mode = 2
+text = "Save Spell"
+unique_name_in_owner = true
+size_flags_horizontal = 3
+
+[connection signal="text_changed" from="Margin/Content/NameEdit" to="." method="_on_name_edit_text_changed"]
+[connection signal="pressed" from="Margin/Content/Buttons/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="Margin/Content/Buttons/SaveButton" to="." method="_on_save_button_pressed"]

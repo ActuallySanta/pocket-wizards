@@ -1,0 +1,162 @@
+[gd_scene format=3 uid="uid://3qeg6c0v3oio"]
+
+[ext_resource type="Theme" uid="uid://bp1qktw3htmys" path="res://Themes/menu_theme.tres" id="1_menu_t"]
+[ext_resource type="Script" uid="uid://3wj6cc1rt7uf" path="res://Scripts/Menus/Deck Building/deck_building_menu.gd" id="2_deck_b"]
+[ext_resource type="PackedScene" uid="uid://b47whijisudg3" path="res://Scenes/Components/spell_grid.tscn" id="3_spell_"]
+
+[node name="DeckBuildingMenu" type="Control" unique_id=727416251]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_menu_t")
+script = ExtResource("2_deck_b")
+
+[node name="Background" type="TextureRect" parent="." unique_id=161727199]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=715293460]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 64
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 48
+
+[node name="Content" type="VBoxContainer" parent="Margin" unique_id=1601114579]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="NameEdit" type="LineEdit" parent="Margin/Content" unique_id=2022548990]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+placeholder_text = "Deck Name"
+alignment = 1
+max_length = 20
+
+[node name="CostLabel" type="Label" parent="Margin/Content" unique_id=325716266]
+layout_mode = 2
+text = "Cost 0"
+unique_name_in_owner = true
+horizontal_alignment = 1
+
+[node name="SpellsPanel" type="PanelContainer" parent="Margin/Content" unique_id=1966467184]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="SpellGrid" parent="Margin/Content/SpellsPanel" unique_id=118430046 instance=ExtResource("3_spell_")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="StatusLabel" type="Label" parent="Margin/Content" unique_id=1981187846]
+layout_mode = 2
+text = ""
+unique_name_in_owner = true
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="TransferButtons" type="HBoxContainer" parent="Margin/Content" unique_id=673327030]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="ImportButton" type="Button" parent="Margin/Content/TransferButtons" unique_id=1352978012]
+custom_minimum_size = Vector2(0, 88)
+layout_mode = 2
+text = "Import Spells"
+size_flags_horizontal = 3
+
+[node name="ExportButton" type="Button" parent="Margin/Content/TransferButtons" unique_id=562958166]
+custom_minimum_size = Vector2(0, 88)
+layout_mode = 2
+text = "Export Deck"
+unique_name_in_owner = true
+size_flags_horizontal = 3
+
+[node name="BackButton" type="Button" parent="Margin/Content" unique_id=1471941809]
+custom_minimum_size = Vector2(0, 88)
+layout_mode = 2
+text = "Go Back"
+
+[node name="ImportWindow" type="Control" parent="." unique_id=1289937786]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="ImportWindow" unique_id=53383264]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.7)
+
+[node name="Panel" type="PanelContainer" parent="ImportWindow" unique_id=452108833]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 24.0
+offset_top = 160.0
+offset_right = -24.0
+offset_bottom = 720.0
+grow_horizontal = 2
+
+[node name="Content" type="VBoxContainer" parent="ImportWindow/Panel" unique_id=810387285]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="ImportWindow/Panel/Content" unique_id=1820395053]
+layout_mode = 2
+text = "Paste your spells here"
+horizontal_alignment = 1
+
+[node name="ImportTextEdit" type="TextEdit" parent="ImportWindow/Panel/Content" unique_id=2079162364]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+wrap_mode = 1
+
+[node name="Buttons" type="HBoxContainer" parent="ImportWindow/Panel/Content" unique_id=329728038]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="CancelButton" type="Button" parent="ImportWindow/Panel/Content/Buttons" unique_id=1462767573]
+custom_minimum_size = Vector2(0, 88)
+layout_mode = 2
+text = "Cancel"
+size_flags_horizontal = 3
+
+[node name="ConfirmButton" type="Button" parent="ImportWindow/Panel/Content/Buttons" unique_id=1497661737]
+custom_minimum_size = Vector2(0, 88)
+layout_mode = 2
+text = "Import"
+size_flags_horizontal = 3
+
+[connection signal="text_changed" from="Margin/Content/NameEdit" to="." method="_on_name_edit_text_changed"]
+[connection signal="pressed" from="Margin/Content/TransferButtons/ImportButton" to="." method="_on_open_import_button_pressed"]
+[connection signal="pressed" from="Margin/Content/TransferButtons/ExportButton" to="." method="_on_export_button_pressed"]
+[connection signal="pressed" from="Margin/Content/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="ImportWindow/Panel/Content/Buttons/CancelButton" to="ImportWindow" method="hide"]
+[connection signal="pressed" from="ImportWindow/Panel/Content/Buttons/ConfirmButton" to="." method="_on_confirm_import_button_pressed"]
+[connection signal="picks_changed" from="Margin/Content/SpellsPanel/SpellGrid" to="." method="_refresh"]
+[connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]

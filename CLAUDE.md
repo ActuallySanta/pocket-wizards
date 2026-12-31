@@ -4,7 +4,7 @@ Guidance for Claude Code when working in this repository.
 
 ## Project
 
-"Pocket Wizards", a Godot **4.8** GDScript game (GL Compatibility, portrait 720x1280, phone-first). It's an empty starting point: the main scene is `Scenes/main.tscn`, and there are no autoloads yet.
+"Pocket Wizards", a Godot **4.8** GDScript game (GL Compatibility, portrait 720x1280, phone-first). The main scene is `Scenes/Menus/menus.tscn`, `Scenes/main.tscn` is the spell test scene, and there are no autoloads yet.
 
 Folder layout: see the table in `README.md`.
 

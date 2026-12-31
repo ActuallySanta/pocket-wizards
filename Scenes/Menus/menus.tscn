@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://unm5c32ml7kp"]
+
+[ext_resource type="Script" uid="uid://5wubujl75l82" path="res://Scripts/Menus/menu_flow.gd" id="1_menu_f"]
+[ext_resource type="PackedScene" uid="uid://byrrv7wufpyqs" path="res://Scenes/Menus/Main Menu/main_menu.tscn" id="2_main_m"]
+[ext_resource type="PackedScene" uid="uid://bmmbnkar8iu64" path="res://Scenes/Menus/Online/matchmaking_menu.tscn" id="3_matchm"]
+[ext_resource type="PackedScene" uid="uid://8gj8qe7mfa81" path="res://Scenes/Menus/Online/pick_spells_menu.tscn" id="4_pick_s"]
+[ext_resource type="PackedScene" uid="uid://bynnvy1f1ro3j" path="res://Scenes/Menus/Spell Building/spell_building_menu.tscn" id="5_spell_"]
+[ext_resource type="PackedScene" uid="uid://3qeg6c0v3oio" path="res://Scenes/Menus/Deck Building/deck_building_menu.tscn" id="6_deck_b"]
+
+[node name="Menus" type="Node" unique_id=539651014]
+
+[node name="MenuFlow" type="CanvasLayer" parent="." unique_id=610306502]
+script = ExtResource("1_menu_f")
+
+[node name="MainMenu" parent="MenuFlow" unique_id=395184074 instance=ExtResource("2_main_m")]
+
+[node name="MatchmakingMenu" parent="MenuFlow" unique_id=1373332707 instance=ExtResource("3_matchm")]
+visible = false
+
+[node name="PickSpellsMenu" parent="MenuFlow" unique_id=1095461076 instance=ExtResource("4_pick_s")]
+visible = false
+
+[node name="SpellBuildingMenu" parent="MenuFlow" unique_id=1734911920 instance=ExtResource("5_spell_")]
+visible = false
+
+[node name="DeckBuildingMenu" parent="MenuFlow" unique_id=628207733 instance=ExtResource("6_deck_b")]
+visible = false
+
+[connection signal="play_online_pressed" from="MenuFlow/MainMenu" to="MenuFlow" method="show_menu" binds= [NodePath("MatchmakingMenu")]]
+[connection signal="create_spell_pressed" from="MenuFlow/MainMenu" to="MenuFlow" method="show_menu" binds= [NodePath("SpellBuildingMenu")]]
+[connection signal="build_deck_pressed" from="MenuFlow/MainMenu" to="MenuFlow" method="show_menu" binds= [NodePath("DeckBuildingMenu")]]
+[connection signal="next_pressed" from="MenuFlow/MatchmakingMenu" to="MenuFlow" method="show_menu" binds= [NodePath("PickSpellsMenu")]]
+[connection signal="back_pressed" from="MenuFlow/MatchmakingMenu" to="MenuFlow" method="show_menu" binds= [NodePath("MainMenu")]]
+[connection signal="back_pressed" from="MenuFlow/PickSpellsMenu" to="MenuFlow" method="show_menu" binds= [NodePath("MatchmakingMenu")]]
+[connection signal="back_pressed" from="MenuFlow/SpellBuildingMenu" to="MenuFlow" method="show_menu" binds= [NodePath("MainMenu")]]
+[connection signal="back_pressed" from="MenuFlow/DeckBuildingMenu" to="MenuFlow" method="show_menu" binds= [NodePath("MainMenu")]]
+[connection signal="spell_saved" from="MenuFlow/SpellBuildingMenu" to="MenuFlow/DeckBuildingMenu" method="add_spell"]
+[connection signal="spell_saved" from="MenuFlow/SpellBuildingMenu" to="MenuFlow/PickSpellsMenu" method="add_spell"]
