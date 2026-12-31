@@ -1,4 +1,4 @@
-[gd_scene load_steps=2 format=3 uid="uid://btd8l1std0c04"]
+[gd_scene format=3 uid="uid://btd8l1std0c04"]
 
 [ext_resource type="PackedScene" uid="uid://btd8l1stt4b01" path="res://addons/todo_list/todo_tab.tscn" id="1"]
 
