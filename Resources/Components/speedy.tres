@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="StatComponent" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Spell System/Components/stat_component.gd" id="1_ed07e"]
+[ext_resource type="Script" path="res://Scripts/Spell System/spell_stat_block.gd" id="2_4j7ov"]
+
+[sub_resource type="Resource" id="Resource_wekhq"]
+script = ExtResource("2_4j7ov")
+move_speed = 3.0
+
+[resource]
+script = ExtResource("1_ed07e")
+name = "Speedy"
+stat_mods = SubResource("Resource_wekhq")
