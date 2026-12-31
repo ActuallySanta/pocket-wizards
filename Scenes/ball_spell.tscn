@@ -4,18 +4,18 @@
 [ext_resource type="Script" uid="uid://drmpes7jenic5" path="res://Scripts/Spell System/ball_spell.gd" id="1_x4rxa"]
 [ext_resource type="Script" uid="uid://boji0ri33hw25" path="res://Scripts/Spell System/spell_stat_block.gd" id="3_stats"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_d3bs0"]
-radius = 4.0
-
 [sub_resource type="Resource" id="Resource_stats"]
 script = ExtResource("3_stats")
 move_speed = 5.0
 on_hit_damage = 3
-cast_cost = 1
 lifetime = -1.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_d3bs0"]
+radius = 4.0
 
 [node name="Ball Spell" type="CharacterBody2D" unique_id=653888836]
 collision_layer = 2
+collision_mask = 0
 script = ExtResource("1_x4rxa")
 stats = SubResource("Resource_stats")
 
@@ -26,7 +26,7 @@ shape = SubResource("CircleShape2D_d3bs0")
 texture = ExtResource("1_w446i")
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=1472461402]
-collision_mask = 2
+collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=385411743]
 shape = SubResource("CircleShape2D_d3bs0")

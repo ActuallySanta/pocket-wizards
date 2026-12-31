@@ -12,7 +12,7 @@ script = ExtResource("2_cvnsp")
 
 [node name="Spawnpoint" type="Node2D" parent="." unique_id=489717554]
 unique_name_in_owner = true
-position = Vector2(3, 2)
+position = Vector2(9, 2)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1601201382]
 

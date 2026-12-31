@@ -1,10 +1,6 @@
 @abstract class_name RuntimeSpellParent
 extends CharacterBody2D
 
-var can_pierce: bool = false
-
-var pierce_count: int = 0
-
 var caster: Player
 
 @export var stats: SpellStatBlock
@@ -37,6 +33,10 @@ func _ready() -> void:
 	move_spell(Vector2i.RIGHT * player_direction)
 	for component in _active_components:
 		component.on_cast(self)
+
+	# A lifetime of 0 or less means the spell never expires.
+	if stats.lifetime > 0.0:
+		get_tree().create_timer(stats.lifetime).timeout.connect(expire_spell)
 	pass # Replace with function body.
 
 
@@ -51,14 +51,26 @@ func _physics_process(delta: float) -> void:
 
 #region For your code
 
+## Ends the spell without a hit: runs every component's on_expired, then removes
+## the spell. Runs by itself once [member SpellStatBlock.lifetime] seconds have
+## passed since launch. Does nothing if the spell has already ended.
+func expire_spell():
+	if is_queued_for_deletion():
+		return
+
+	for component in _active_components:
+		component.on_expired(self)
+	queue_free()
+
+
 func on_spell_collision(_spell: RuntimeSpellParent):
-	if (can_pierce):
-		if (pierce_count > 0):
-			pierce_count -= 1
+	if (stats.pierce_count > 0):
+		stats.pierce_count -= 1
+	else:
+		if (stats.spell_health > 0):
+			stats.spell_health -= 1
 		else:
 			trigger_spell(_spell)
-	else:
-		trigger_spell(_spell)
 
 
 func on_player_collision(_player: Player):
@@ -68,11 +80,33 @@ func on_player_collision(_player: Player):
 	pass
 
 
+## Ends the spell because it hit [param _target]: runs every component's on_hit,
+## then removes the spell. Does nothing if the spell has already ended.
 func trigger_spell(_target: Node2D):
+	if is_queued_for_deletion():
+		return
+
 	for component in _active_components:
 		component.on_hit(self, _target)
 
+	if (_target is Player):
+		_target.take_damage(stats.on_hit_damage)
+
 	queue_free()
 	pass
+
+
+## Spawns a fresh copy of this spell at its current position and returns it.
+## The copy gets [param copy_components], and the same caster and direction.
+## It enters the scene at the end of the frame, so this is safe to call from
+## any component method.
+func spawn_copy(copy_components: Array[SpellComponent]) -> RuntimeSpellParent:
+	var spell_scene: PackedScene = load(scene_file_path)
+	var copy: RuntimeSpellParent = spell_scene.instantiate()
+	copy.setup(player_direction, copy_components, caster)
+	copy.position = position
+	# Hits arrive during physics callbacks, where adding a body directly fails.
+	get_parent().add_child.call_deferred(copy)
+	return copy
 
 #endregion

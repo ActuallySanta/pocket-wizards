@@ -17,8 +17,12 @@ extends Resource
 @export var start_duration: float = 0.0
 ## Damage dealt when the spell hits.
 @export var on_hit_damage: int = 0
-## How long the spell lasts, in seconds.
+## Seconds the spell lasts after launch. 0 or less means it never expires.
 @export var lifetime: float = 0.0
+##How many other spells it can pierce
+@export var pierce_count: int = 0.0
+##How many hits the spell can take, before triggering
+@export var spell_health: int = 0.0
 
 
 ## Adds every stat in [param other] to this block, changing this block only.
