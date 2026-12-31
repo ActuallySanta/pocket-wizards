@@ -1,7 +1,7 @@
 @tool
 class_name TodoTab
 extends MarginContainer
-## The Todo tab: a toolbar and the indented list of tasks.
+## What the Todo dock shows: a toolbar and the indented list of tasks.
 ##
 ## Dragging a task onto another makes it a subtask; dragging it onto empty space
 ## moves it to the top level. While scrolling, the parents of the topmost task
@@ -28,6 +28,8 @@ signal done_toggled(task_id: String, done: bool)
 ## Emitted when a task is dropped on another one, or on empty space
 ## ([param parent_id] is then "").
 signal move_requested(task_id: String, parent_id: String)
+## Emitted when the list comes into view, for example when its tab is picked.
+signal shown
 ## Emitted when a task is collapsed or expanded, with the ids of every collapsed
 ## task, so they can be remembered.
 signal collapsed_changed(collapsed_ids: PackedStringArray)
@@ -66,10 +68,11 @@ func filter_by_tag(tag: String) -> void:
 	_rebuild()
 
 
-## Shows the shortcut that opens the popup, for example "Ctrl+Alt+N", on the
-## Add task button.
-func set_shortcut_text(shortcut_text: String) -> void:
-	_add_button.tooltip_text = "Add a task (%s)" % shortcut_text
+## Sets the editor shortcut that adds a task, by its path in Editor Settings. It's
+## shown on the Add task button, and works here while the dock floats.
+func set_add_shortcut(shortcut_path: String) -> void:
+	_add_shortcut_path = shortcut_path
+	_update_shortcut_text()
 
 #endregion
 
@@ -80,6 +83,7 @@ const _WHEEL_STEP := 40
 
 var _store: TodoStore
 var _is_rebuild_queued := false
+var _add_shortcut_path := ""
 var _tag_filter := ""
 # Used as a set: the keys are the ids of collapsed tasks.
 var _collapsed_ids: Dictionary[String, bool] = {}
@@ -99,6 +103,11 @@ var _pinned_ids: PackedStringArray = []
 @onready var _pinned_list: VBoxContainer = %PinnedList
 
 
+func _enter_tree() -> void:
+	if _store:
+		_queue_rebuild()
+
+
 func _ready() -> void:
 	_scroll.get_v_scroll_bar().value_changed.connect(_update_pinned.unbind(1))
 	_match_pinned_background()
@@ -107,6 +116,24 @@ func _ready() -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_THEME_CHANGED and is_node_ready():
 		_match_pinned_background()
+		if _store:
+			_queue_rebuild() # Rows take their icons from the theme.
+
+
+# The main window's keys don't reach a floating dock, so it checks its own.
+func _input(event: InputEvent) -> void:
+	if get_window() == get_tree().root or _add_shortcut_path.is_empty():
+		return
+	if not event is InputEventKey or not event.is_pressed() or event.is_echo():
+		return
+	if EditorInterface.get_editor_settings().is_shortcut(_add_shortcut_path, event):
+		get_viewport().set_input_as_handled()
+		add_requested.emit("")
+
+
+func _update_shortcut_text() -> void:
+	var shortcut := EditorInterface.get_editor_settings().get_shortcut(_add_shortcut_path)
+	_add_button.tooltip_text = "Add a task (%s)" % shortcut.get_as_text()
 
 
 # The pinned rows cover the list, so they need the editor theme's solid color.
@@ -124,6 +151,8 @@ func _queue_rebuild() -> void:
 
 func _rebuild() -> void:
 	_is_rebuild_queued = false
+	if not is_inside_tree():
+		return # The dock is being moved; _enter_tree redraws it when it arrives.
 	_fill_tag_options()
 	_clear_rows(_row_list)
 	_row_paths.clear()
@@ -134,7 +163,8 @@ func _rebuild() -> void:
 	_update_labels()
 	# Pinning needs the new rows' positions, which are set during the next frame.
 	await get_tree().process_frame
-	_update_pinned()
+	if is_inside_tree():
+		_update_pinned()
 
 
 func _update_labels() -> void:
@@ -300,6 +330,8 @@ func _on_row_collapse_toggled(task_id: String, collapsed: bool) -> void:
 	# once the rebuilt rows have their positions.
 	await get_tree().process_frame
 	await get_tree().process_frame
+	if not is_inside_tree():
+		return
 	for row: TodoRow in _row_list.get_children():
 		if row.task_id == task_id and row.position.y < _scroll.scroll_vertical:
 			_scroll.scroll_vertical = int(row.position.y)
@@ -308,6 +340,12 @@ func _on_row_collapse_toggled(task_id: String, collapsed: bool) -> void:
 func _on_row_add_subtask_requested(task_id: String) -> void:
 	set_task_collapsed(task_id, false)
 	add_requested.emit(task_id)
+
+
+func _on_visibility_changed() -> void:
+	if is_visible_in_tree() and not _add_shortcut_path.is_empty():
+		_update_shortcut_text()
+		shown.emit()
 
 
 func _on_add_button_pressed() -> void:
@@ -325,7 +363,7 @@ func _on_tag_option_item_selected(index: int) -> void:
 # Titles need their final width before their height is known, so the panel first
 # grows too tall. This shrinks it back each time its contents settle.
 func _on_pinned_panel_minimum_size_changed() -> void:
-	_pinned_panel.set_deferred(&"size", Vector2(_pinned_panel.size.x, 0))
+	_pinned_panel.set_deferred(&"offset_bottom", 0.0)
 
 
 # The pinned rows sit on top of the list, so pass the mouse wheel through.

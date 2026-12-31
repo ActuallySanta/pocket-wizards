@@ -1,6 +1,9 @@
 @tool
 extends EditorPlugin
-## Adds the Todo tab and the "Add task" popup to the editor.
+## Adds the Todo dock and the "Add task" popup to the editor.
+##
+## The dock starts beside 2D, 3D and Script. Its slot, title and the places it may
+## go are set in todo_dock.tscn; the editor remembers where the user moves it.
 ##
 ## Nothing here needs calling: turn it on in Project Settings > Plugins. Change
 ## the popup's shortcut in Editor Settings > Shortcuts (search for "todo"). To
@@ -14,16 +17,16 @@ extends EditorPlugin
 
 #region Internal
 
-const _TAB_SCENE := preload("uid://btd8l1stt4b01")
+const _DOCK_SCENE := preload("uid://btd8l1std0c04")
 const _POPUP_SCENE := preload("uid://btd8l1stp0p02")
 const _SHORTCUT_PATH := "todo_list/add_task"
 const _COMMAND_KEY := "todo_list/add_task"
 # Collapsed tasks are remembered per computer, not in the shared task file.
 const _SETTINGS_SECTION := "todo_list"
 const _COLLAPSED_KEY := "collapsed_ids"
-const _TAB_ICON := &"CheckBox"
 
 var _store: TodoStore
+var _dock: EditorDock
 var _tab: TodoTab
 var _popup: TaskPopup
 
@@ -32,9 +35,11 @@ func _enter_tree() -> void:
 	_store = TodoStore.new()
 	_store.load_file()
 
-	_tab = _TAB_SCENE.instantiate()
-	EditorInterface.get_editor_main_screen().add_child(_tab)
-	_tab.hide()
+	_register_shortcut()
+	_dock = _DOCK_SCENE.instantiate()
+	_tab = _dock.get_node(^"TodoTab")
+	add_dock(_dock)
+	_tab.set_add_shortcut(_SHORTCUT_PATH)
 	_tab.show_store(_store, EditorInterface.get_editor_settings().get_project_metadata(
 		_SETTINGS_SECTION, _COLLAPSED_KEY, PackedStringArray()
 	))
@@ -42,6 +47,7 @@ func _enter_tree() -> void:
 	_tab.add_requested.connect(_open_add_popup)
 	_tab.edit_requested.connect(_open_edit_popup)
 	_tab.delete_requested.connect(_on_delete_requested)
+	_tab.shown.connect(_store.reload_if_file_changed)
 	_tab.done_toggled.connect(_on_done_toggled)
 	_tab.move_requested.connect(_on_move_requested)
 
@@ -49,7 +55,6 @@ func _enter_tree() -> void:
 	EditorInterface.get_base_control().add_child(_popup)
 	_popup.submitted.connect(_on_popup_submitted)
 
-	_register_shortcut()
 	EditorInterface.get_command_palette().add_command(
 		"Todo List: Add Task", _COMMAND_KEY, _open_add_popup, _get_shortcut_text()
 	)
@@ -57,28 +62,9 @@ func _enter_tree() -> void:
 
 func _exit_tree() -> void:
 	EditorInterface.get_command_palette().remove_command(_COMMAND_KEY)
-	_tab.queue_free()
+	remove_dock(_dock)
+	_dock.queue_free()
 	_popup.queue_free()
-
-
-func _has_main_screen() -> bool:
-	return true
-
-
-func _get_plugin_name() -> String:
-	return "Todo"
-
-
-func _get_plugin_icon() -> Texture2D:
-	return EditorInterface.get_editor_theme().get_icon(_TAB_ICON, &"EditorIcons")
-
-
-func _make_visible(is_tab_visible: bool) -> void:
-	if _tab:
-		_tab.visible = is_tab_visible
-		if is_tab_visible:
-			_store.reload_if_file_changed()
-			_tab.set_shortcut_text(_get_shortcut_text())
 
 
 func _notification(what: int) -> void:
@@ -86,7 +72,7 @@ func _notification(what: int) -> void:
 		_store.reload_if_file_changed()
 
 
-# _input runs before the focused control, so typing in a script can't swallow it.
+# Covers the main window; TodoTab covers its own when it floats. _input runs before the focused control, so typing in a script can't swallow it.
 func _input(event: InputEvent) -> void:
 	if not event is InputEventKey or not event.is_pressed() or event.is_echo():
 		return

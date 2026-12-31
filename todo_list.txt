@@ -1,0 +1,177 @@
+{
+	"version": 2,
+	"tasks": [
+		{
+			"id": "5b826668f1b86063",
+			"title": "Spell Components",
+			"tag": "",
+			"done": false,
+			"subtasks": [
+				{
+					"id": "71f954c2a80c41b7",
+					"title": "Exploding",
+					"tag": "",
+					"done": false,
+					"subtasks": []
+				},
+				{
+					"id": "7d28912ef09e3f17",
+					"title": "Burning",
+					"tag": "",
+					"done": false,
+					"subtasks": []
+				},
+				{
+					"id": "0af4655f498dc66d",
+					"title": "Piercing",
+					"tag": "",
+					"done": false,
+					"subtasks": []
+				},
+				{
+					"id": "98cd24e4f9ffa275",
+					"title": "Toxic",
+					"tag": "",
+					"done": false,
+					"subtasks": []
+				},
+				{
+					"id": "d35356dc2781b50e",
+					"title": "Repeating",
+					"tag": "",
+					"done": false,
+					"subtasks": []
+				},
+				{
+					"id": "6de2a34ad7db726a",
+					"title": "Sturdy",
+					"tag": "",
+					"done": false,
+					"subtasks": []
+				},
+				{
+					"id": "d05c3765a308c752",
+					"title": "Speedy",
+					"tag": "",
+					"done": false,
+					"subtasks": []
+				},
+				{
+					"id": "8ae1dd16b64b53b6",
+					"title": "Reflecting",
+					"tag": "",
+					"done": false,
+					"subtasks": []
+				},
+				{
+					"id": "a83163ea1bce92df",
+					"title": "Charging",
+					"tag": "",
+					"done": false,
+					"subtasks": []
+				}
+			]
+		},
+		{
+			"id": "c4a19b1d95c57029",
+			"title": "Spell Bases",
+			"tag": "",
+			"done": false,
+			"subtasks": [
+				{
+					"id": "92a7f3ff517dd6ec",
+					"title": "Ball",
+					"tag": "",
+					"done": false,
+					"subtasks": []
+				},
+				{
+					"id": "1d2e4386e1498846",
+					"title": "Bolt",
+					"tag": "",
+					"done": false,
+					"subtasks": []
+				},
+				{
+					"id": "4f956e8fdba707d9",
+					"title": "Wall",
+					"tag": "",
+					"done": false,
+					"subtasks": []
+				},
+				{
+					"id": "f869c6c878808ce9",
+					"title": "Minion",
+					"tag": "",
+					"done": false,
+					"subtasks": []
+				},
+				{
+					"id": "44c4221a922222ce",
+					"title": "Trap",
+					"tag": "",
+					"done": false,
+					"subtasks": []
+				},
+				{
+					"id": "2cb29bc79bb42748",
+					"title": "Area",
+					"tag": "",
+					"done": false,
+					"subtasks": []
+				}
+			]
+		},
+		{
+			"id": "978e3a7324eb1696",
+			"title": "Card System",
+			"tag": "",
+			"done": false,
+			"subtasks": [
+				{
+					"id": "03abec6f14dda1bd",
+					"title": "Card UI",
+					"tag": "",
+					"done": false,
+					"subtasks": []
+				},
+				{
+					"id": "00aa3c0029ebe702",
+					"title": "Animation",
+					"tag": "",
+					"done": false,
+					"subtasks": []
+				}
+			]
+		},
+		{
+			"id": "07612064a87454d4",
+			"title": "Spell Builder System",
+			"tag": "",
+			"done": false,
+			"subtasks": [
+				{
+					"id": "ed225178fba4ae58",
+					"title": "Saving Spells",
+					"tag": "",
+					"done": false,
+					"subtasks": []
+				},
+				{
+					"id": "41b754f30ecd4b71",
+					"title": "Spell Creation UI",
+					"tag": "",
+					"done": false,
+					"subtasks": []
+				},
+				{
+					"id": "fe367e098727bedf",
+					"title": "Exporting decks",
+					"tag": "",
+					"done": false,
+					"subtasks": []
+				}
+			]
+		}
+	]
+}

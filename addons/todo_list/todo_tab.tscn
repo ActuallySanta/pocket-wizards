@@ -28,7 +28,7 @@ row_scene = ExtResource("2")
 [node name="Layout" type="VBoxContainer" parent="."]
 layout_mode = 2
 
-[node name="Toolbar" type="HBoxContainer" parent="Layout"]
+[node name="Toolbar" type="HFlowContainer" parent="Layout"]
 layout_mode = 2
 
 [node name="AddButton" type="Button" parent="Layout/Toolbar"]
@@ -42,10 +42,6 @@ modulate = Color(1, 1, 1, 0.6)
 layout_mode = 2
 size_flags_horizontal = 3
 text = "1 of 3 done"
-
-[node name="Spacer" type="Control" parent="Layout/Toolbar"]
-layout_mode = 2
-size_flags_horizontal = 3
 
 [node name="TagOption" type="OptionButton" parent="Layout/Toolbar"]
 unique_name_in_owner = true
@@ -72,6 +68,7 @@ text = "Nothing to do yet."
 horizontal_alignment = 1
 
 [node name="ListArea" type="Control" parent="Layout"]
+custom_minimum_size = Vector2(0, 120)
 clip_contents = true
 layout_mode = 2
 size_flags_vertical = 3
@@ -83,9 +80,7 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 2
 grow_vertical = 2
-horizontal_scroll_mode = 0
 vertical_scroll_mode = 2
 
 [node name="RowList" type="VBoxContainer" parent="Layout/ListArea/Scroll"]
@@ -100,7 +95,6 @@ layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
 offset_right = -18.0
-grow_horizontal = 2
 theme_override_styles/panel = SubResource("PinnedBackground")
 
 [node name="PinnedList" type="VBoxContainer" parent="Layout/ListArea/PinnedPanel"]
@@ -113,3 +107,4 @@ layout_mode = 2
 [connection signal="resized" from="Layout/ListArea/Scroll/RowList" to="." method="_update_pinned"]
 [connection signal="gui_input" from="Layout/ListArea/PinnedPanel" to="." method="_on_pinned_panel_gui_input"]
 [connection signal="minimum_size_changed" from="Layout/ListArea/PinnedPanel" to="." method="_on_pinned_panel_minimum_size_changed"]
+[connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]

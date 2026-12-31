@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3 uid="uid://btd8l1std0c04"]
+
+[ext_resource type="PackedScene" uid="uid://btd8l1stt4b01" path="res://addons/todo_list/todo_tab.tscn" id="1"]
+
+[node name="TodoDock" type="EditorDock"]
+title = "Todo"
+layout_key = "todo_list"
+icon_name = &"CheckBox"
+default_slot = 11
+available_layouts = 15
+
+[node name="TodoTab" parent="." instance=ExtResource("1")]
+layout_mode = 2

@@ -10,47 +10,52 @@ script = ExtResource("1")
 
 [node name="Columns" type="HBoxContainer" parent="."]
 layout_mode = 2
+theme_override_constants/separation = 2
 
 [node name="Indent" type="Control" parent="Columns"]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="CollapseButton" type="Button" parent="Columns"]
+[node name="CollapseButton" type="TextureButton" parent="Columns"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(28, 0)
+custom_minimum_size = Vector2(20, 0)
 layout_mode = 2
-theme_type_variation = &"FlatButton"
-icon_alignment = 1
+stretch_mode = 3
 
 [node name="DoneCheck" type="CheckBox" parent="Columns"]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="TextBox" type="VBoxContainer" parent="Columns"]
+[node name="TextBox" type="BoxContainer" parent="Columns"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 tooltip_text = "Drag onto another task to make it a subtask, or onto empty space to move it to the top level"
 mouse_filter = 1
-theme_override_constants/separation = 0
 
 [node name="TitleLabel" type="Label" parent="Columns/TextBox"]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 3
 mouse_filter = 2
 text = "Task title"
 autowrap_mode = 3
 
-[node name="TagLabel" type="Label" parent="Columns"]
+[node name="Details" type="HBoxContainer" parent="Columns/TextBox"]
+layout_mode = 2
+mouse_filter = 1
+
+[node name="TagLabel" type="Label" parent="Columns/TextBox/Details"]
 unique_name_in_owner = true
 modulate = Color(0.55, 0.8, 1, 1)
 layout_mode = 2
+size_flags_horizontal = 3
 mouse_filter = 1
 tooltip_text = "Tag"
 text = "art"
 
-[node name="ProgressLabel" type="Label" parent="Columns"]
+[node name="ProgressLabel" type="Label" parent="Columns/TextBox/Details"]
 unique_name_in_owner = true
 modulate = Color(1, 1, 1, 0.6)
 layout_mode = 2
@@ -59,21 +64,35 @@ tooltip_text = "Finished subtasks"
 text = "1/2"
 
 [node name="AddSubtaskButton" type="Button" parent="Columns"]
+unique_name_in_owner = true
 layout_mode = 2
-tooltip_text = "Add a subtask"
+tooltip_text = "Add subtasks"
 theme_type_variation = &"FlatButton"
-text = "+"
 
 [node name="EditButton" type="Button" parent="Columns"]
+unique_name_in_owner = true
 layout_mode = 2
+tooltip_text = "Edit"
 theme_type_variation = &"FlatButton"
-text = "Edit"
 
 [node name="DeleteButton" type="Button" parent="Columns"]
+unique_name_in_owner = true
 layout_mode = 2
 tooltip_text = "Delete this task and its subtasks"
 theme_type_variation = &"FlatButton"
-text = "Delete"
+
+[node name="MenuButton" type="MenuButton" parent="Columns"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+tooltip_text = "Add subtasks, edit or delete"
+item_count = 3
+popup/item_0/text = "Add subtasks"
+popup/item_0/id = 0
+popup/item_1/text = "Edit"
+popup/item_1/id = 1
+popup/item_2/text = "Delete"
+popup/item_2/id = 2
 
 [connection signal="pressed" from="Columns/CollapseButton" to="." method="_on_collapse_button_pressed"]
 [connection signal="toggled" from="Columns/DoneCheck" to="." method="_on_done_check_toggled"]
@@ -81,3 +100,4 @@ text = "Delete"
 [connection signal="pressed" from="Columns/AddSubtaskButton" to="." method="_on_add_subtask_button_pressed"]
 [connection signal="pressed" from="Columns/EditButton" to="." method="_on_edit_button_pressed"]
 [connection signal="pressed" from="Columns/DeleteButton" to="." method="_on_delete_button_pressed"]
+[connection signal="resized" from="." to="." method="_on_resized"]
