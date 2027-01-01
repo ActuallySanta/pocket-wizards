@@ -3,7 +3,7 @@ class_name Player
 
 @export var equipped_spells: Array[SpellResource]
 
-@export var health: int = 10
+var health: int = FightSettings.get_shared().wizard_health
 
 signal on_take_damage(_amount: int)
 signal on_die

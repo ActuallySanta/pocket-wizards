@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="FightSettings" format=3 uid="uid://du5k8uklfi6oj"]
+
+[ext_resource type="Script" uid="uid://db48y1vh7m2la" path="res://Scripts/Fight/game_mode.gd" id="1_kefur"]
+[ext_resource type="Script" uid="uid://ccup4nf1eijwi" path="res://Scripts/Fight/fight_settings.gd" id="2_hvyhn"]
+
+[sub_resource type="Resource" id="Resource_yohc6"]
+script = ExtResource("1_kefur")
+name = "24 Mana"
+max_deck_cost = 24
+
+[sub_resource type="Resource" id="Resource_dvrpy"]
+script = ExtResource("1_kefur")
+name = "32 Mana"
+max_deck_cost = 32
+
+[sub_resource type="Resource" id="Resource_le1ai"]
+script = ExtResource("1_kefur")
+name = "48 Mana"
+max_deck_cost = 48
+
+[resource]
+script = ExtResource("2_hvyhn")
+wizard_health = 10
+starting_mana = 5
+max_mana = 10
+seconds_per_mana = 2.0
+hand_size = 4
+speed_up_seconds = 120.0
+speed_up_multiplier = 2.0
+decision_seconds = 180.0
+game_modes = Array[ExtResource("1_kefur")]([SubResource("Resource_yohc6"), SubResource("Resource_dvrpy"), SubResource("Resource_le1ai")])
+mana_per_deck_entry = 4
