@@ -23,13 +23,21 @@ func setup(_player_dir: int, _components: Array[SpellComponent], _caster: Player
 @export var components: Array[SpellComponent]
 var _active_components: Array[SpellComponent] = []
 
+# Instance IDs of the spells this one has already touched.
+var _touched_spell_ids: Array[int] = []
+
 
 func _ready() -> void:
 	for component in components:
 		var copy: SpellComponent = component.duplicate()
 		_active_components.append(copy)
 
-	await get_tree().create_timer(stats.start_duration).timeout
+	get_tree().create_timer(stats.start_duration).timeout.connect(start_spell)
+
+	pass # Replace with function body.
+
+
+func start_spell():
 	move_spell(Vector2i.RIGHT * player_direction)
 	for component in _active_components:
 		component.on_cast(self)
@@ -37,7 +45,6 @@ func _ready() -> void:
 	# A lifetime of 0 or less means the spell never expires.
 	if stats.lifetime > 0.0:
 		get_tree().create_timer(stats.lifetime).timeout.connect(expire_spell)
-	pass # Replace with function body.
 
 
 func move_spell(_move_vector: Vector2i):
@@ -63,6 +70,27 @@ func expire_spell():
 	queue_free()
 
 
+## Makes this spell and [param other_spell] both react to touching each other, by
+## running on_spell_collision on each. Call this when a hitbox detects a spell.
+## A spell that is standing still notices a frame late, when the other may already
+## be gone, so whichever spell notices first tells the other. Each pair of spells
+## only reacts once, and spells from the same caster ignore each other.
+func touch_spell(other_spell: RuntimeSpellParent) -> void:
+	if (
+		is_queued_for_deletion() or other_spell.is_queued_for_deletion()
+		or other_spell.caster == caster or _touched_spell_ids.has(other_spell.get_instance_id())
+	):
+		return
+
+	_touched_spell_ids.append(other_spell.get_instance_id())
+	other_spell._touched_spell_ids.append(get_instance_id())
+
+	on_spell_collision(other_spell)
+	other_spell.on_spell_collision(self)
+
+
+## Uses up one pierce, or else one health, because of touching [param _spell].
+## With neither left, the spell triggers and is removed.
 func on_spell_collision(_spell: RuntimeSpellParent):
 	if (stats.pierce_count > 0):
 		stats.pierce_count -= 1
