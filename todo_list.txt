@@ -131,7 +131,7 @@
 		},
 		{
 			"id": "978e3a7324eb1696",
-			"title": "Card System",
+			"title": "Spell Deck System",
 			"tag": "",
 			"done": false,
 			"subtasks": [
@@ -165,15 +165,174 @@
 					"subtasks": []
 				},
 				{
-					"id": "41b754f30ecd4b71",
-					"title": "Spell Creation UI",
+					"id": "fe367e098727bedf",
+					"title": "Exporting decks",
+					"tag": "",
+					"done": false,
+					"subtasks": []
+				}
+			]
+		},
+		{
+			"id": "41d2aa0b712a95d3",
+			"title": "Menu System",
+			"tag": "",
+			"done": false,
+			"subtasks": [
+				{
+					"id": "c8b8d93cd308468d",
+					"title": "Main Menu",
 					"tag": "",
 					"done": false,
 					"subtasks": []
 				},
 				{
-					"id": "fe367e098727bedf",
-					"title": "Exporting decks",
+					"id": "c9eb601148839bf6",
+					"title": "Online Matchmaking Menu",
+					"tag": "",
+					"done": false,
+					"subtasks": [
+						{
+							"id": "32401894d79e4208",
+							"title": "Copy from Robot Autobattler System",
+							"tag": "",
+							"done": false,
+							"subtasks": []
+						},
+						{
+							"id": "ca0207e251995538",
+							"title": "Pick Spells Before Fight",
+							"tag": "",
+							"done": false,
+							"subtasks": []
+						}
+					]
+				},
+				{
+					"id": "41b754f30ecd4b71",
+					"title": "Spell Creation Menu",
+					"tag": "",
+					"done": false,
+					"subtasks": [
+						{
+							"id": "4f8cbcf5cfed5e32",
+							"title": "Spell Name Label",
+							"tag": "",
+							"done": false,
+							"subtasks": []
+						},
+						{
+							"id": "49fddeac4de5cfff",
+							"title": "Component Selection Panel",
+							"tag": "",
+							"done": false,
+							"subtasks": []
+						},
+						{
+							"id": "a52c6228dc329e12",
+							"title": "Spell Stats Panel",
+							"tag": "",
+							"done": false,
+							"subtasks": []
+						},
+						{
+							"id": "6da7997dd6157a87",
+							"title": "Spell Effects Panel",
+							"tag": "",
+							"done": false,
+							"subtasks": []
+						},
+						{
+							"id": "c6a17d0492634e95",
+							"title": "Save Spell Button",
+							"tag": "",
+							"done": false,
+							"subtasks": []
+						},
+						{
+							"id": "cab511cdf4e01a0f",
+							"title": "Go Back Button",
+							"tag": "",
+							"done": false,
+							"subtasks": []
+						},
+						{
+							"id": "29a539550bb9c4cf",
+							"title": "Spell Sprite",
+							"tag": "",
+							"done": false,
+							"subtasks": []
+						}
+					]
+				},
+				{
+					"id": "14ad99a4e6a265de",
+					"title": "Deck Creation Menu",
+					"tag": "",
+					"done": false,
+					"subtasks": [
+						{
+							"id": "057e43cb5ecd09db",
+							"title": "Bulk Importing of Spells",
+							"tag": "",
+							"done": false,
+							"subtasks": []
+						},
+						{
+							"id": "bef0da7362dd074f",
+							"title": "Exporting Decks",
+							"tag": "",
+							"done": false,
+							"subtasks": []
+						},
+						{
+							"id": "d1389c07a8fc3fb5",
+							"title": "Determine Deck costs (different amounts for different game modes?)",
+							"tag": "",
+							"done": false,
+							"subtasks": []
+						},
+						{
+							"id": "811ac1a8eeeccb17",
+							"title": "Deck Naming",
+							"tag": "",
+							"done": false,
+							"subtasks": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "f7caa7232af3f5a8",
+			"title": "Online Play",
+			"tag": "",
+			"done": false,
+			"subtasks": [
+				{
+					"id": "b555bab136933992",
+					"title": "Recieve Spell From other player",
+					"tag": "",
+					"done": false,
+					"subtasks": []
+				},
+				{
+					"id": "82a2993738040fed",
+					"title": "Resolving Spells on Host?",
+					"tag": "",
+					"done": false,
+					"subtasks": []
+				},
+				{
+					"id": "dbdebbb4a319122d",
+					"title": "Detect Winner",
+					"tag": "",
+					"done": false,
+					"subtasks": []
+				},
+				{
+					"id": "487d87b9392c0b8a",
+					"title": "Import Tube and webRTC dependencies",
 					"tag": "",
 					"done": false,
 					"subtasks": []
