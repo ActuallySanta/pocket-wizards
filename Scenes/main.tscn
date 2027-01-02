@@ -1,11 +1,16 @@
 [gd_scene format=3 uid="uid://ccvci70mi8ou6"]
 
 [ext_resource type="PackedScene" uid="uid://dgp54eeulrda7" path="res://Scenes/player.tscn" id="1_jjgbg"]
+[ext_resource type="Script" uid="uid://dk8u0n33q3me7" path="res://Scripts/fight_manager.gd" id="1_kry3j"]
 [ext_resource type="Script" uid="uid://dnfmcedrf01cv" path="res://Scripts/Spell System/spell_resource.gd" id="2_8gbba"]
 [ext_resource type="Resource" uid="uid://bu4rydf87njiw" path="res://Resources/Spells/test_spell.tres" id="3_jjvhh"]
 [ext_resource type="Resource" uid="uid://be06mn3nexi1" path="res://Resources/Spells/charging_test_spell.tres" id="4_jjvhh"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_21xkr"]
+font_size = 48
+
 [node name="Main" type="Node" unique_id=233814234]
+script = ExtResource("1_kry3j")
 
 [node name="Player" parent="." unique_id=89562447 instance=ExtResource("1_jjgbg")]
 position = Vector2(-25, -40)
@@ -18,3 +23,52 @@ equipped_spells = Array[ExtResource("2_8gbba")]([ExtResource("4_jjvhh")])
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1759258232]
 zoom = Vector2(8, 8)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1554423812]
+
+[node name="Game UI" type="Control" parent="CanvasLayer" unique_id=2108409322]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 19
+
+[node name="P1 Mana" type="Label" parent="CanvasLayer/Game UI" unique_id=1447440578]
+unique_name_in_owner = true
+layout_mode = 1
+offset_right = 40.0
+offset_bottom = 23.0
+text = "TEST"
+label_settings = SubResource("LabelSettings_21xkr")
+
+[node name="P2 Mana" type="Label" parent="CanvasLayer/Game UI" unique_id=1542443516]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -1.0
+offset_bottom = 23.0
+grow_horizontal = 0
+text = "TEST"
+label_settings = SubResource("LabelSettings_21xkr")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=1622237992]
+position = Vector2(3, -43)
+scale = Vector2(0.07, 0.2)
+polygon = PackedVector2Array(-280, -24.000002, 192.00003, -24, 192.00003, -16, -279.99997, -16)
+uv = PackedVector2Array(-282.39996, -24, 192.00003, -24, 192.00003, -16, -279.99997, -16)
+
+[node name="Polygon2D2" type="Polygon2D" parent="." unique_id=634727334]
+position = Vector2(3, -36)
+scale = Vector2(0.07, 0.2)
+polygon = PackedVector2Array(-280, -24.000002, 192.00003, -24, 192.00003, -16, -279.99997, -16)
+uv = PackedVector2Array(-282.39996, -24, 192.00003, -24, 192.00003, -16, -279.99997, -16)
+
+[node name="Polygon2D3" type="Polygon2D" parent="." unique_id=1862890424]
+position = Vector2(3, -29)
+scale = Vector2(0.07, 0.2)
+polygon = PackedVector2Array(-280, -24.000002, 192.00003, -24, 192.00003, -16, -279.99997, -16)
+uv = PackedVector2Array(-282.39996, -24, 192.00003, -24, 192.00003, -16, -279.99997, -16)

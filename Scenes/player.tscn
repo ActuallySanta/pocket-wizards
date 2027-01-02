@@ -6,16 +6,24 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cvnsp"]
 size = Vector2(7, 8)
 
-[node name="Player" type="Sprite2D" unique_id=89562447]
-texture = ExtResource("1_v0iea")
+[node name="Player" type="Node2D" unique_id=646075289]
 script = ExtResource("2_cvnsp")
 
 [node name="Spawnpoint" type="Node2D" parent="." unique_id=489717554]
 unique_name_in_owner = true
 position = Vector2(9, 2)
+scale = Vector2(2, 2)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1601201382]
+scale = Vector2(2, 2)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1794543215]
 position = Vector2(-0.5, 0)
 shape = SubResource("RectangleShape2D_cvnsp")
+
+[node name="Mana Refill Timer" type="Timer" parent="." unique_id=185405072]
+unique_name_in_owner = true
+
+[node name="Visual" type="Sprite2D" parent="." unique_id=1846195692]
+scale = Vector2(2, 2)
+texture = ExtResource("1_v0iea")
