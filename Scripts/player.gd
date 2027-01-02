@@ -10,6 +10,9 @@ signal on_take_damage(_amount: int)
 signal on_die
 signal on_cast_spell(_spell: SpellResource)
 signal on_mana_refill
+## A cast card left the hand and the next one was drawn. [param _hand] is the whole new
+## hand. Not emitted for the opening hand, so read [member spell_hand] for that.
+signal on_hand_changed(_hand: Array[SpellResource])
 
 
 # Called when the node enters the scene tree for the first time.
@@ -65,7 +68,8 @@ func cast_spell(_spell: SpellResource):
 	var _succeeded: bool = spell_deck.return_card_to_deck(_spell)
 	if (!_succeeded):
 		push_error("Tried to return a card that wasn't in the original deck")
-	pass
+
+	on_hand_changed.emit(spell_hand)
 
 
 func player_die():

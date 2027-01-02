@@ -14,6 +14,7 @@ func _ready() -> void:
 	update_mana_ui(null)
 
 	$"CanvasLayer/Game UI/FightDisplay".show_hand(player.spell_hand)
+	player.on_hand_changed.connect($"CanvasLayer/Game UI/FightDisplay".show_hand)
 	pass # Replace with function body.
 
 
