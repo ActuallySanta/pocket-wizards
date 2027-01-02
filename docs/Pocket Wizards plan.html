@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pocket Wizards plan</title>
+<meta name="claude:search" content="A task checklist and roadmap for a phone wizard-dueling game, grouped by game system and sorted by priority. Tick tasks off, choose whether you or an agent does each one, filter by owner or milestone, add and edit tasks, and copy a ready-made brief for an agent. Pixel wizards face each other across three lanes that show progress. Also a project tracker, to-do list or kanban alternative.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Pixelify+Sans:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1230);--ink:light-dark(#11183a,#eef1ff);--soft:light-dark(#505a82,#aab4de);--line:light-dark(#cfd6f3,#2c376f);--panel:light-dark(#eaeefe,#151d49);--blue:light-dark(#2343d3,#9fb2ff);--on:light-dark(#fff,#0c1230);--fire:#ff7a33}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,48px) max(16px,calc((100vw - 1160px)/2))}
+h1,h2{font-family:"Pixelify Sans","Atkinson Hyperlegible",sans-serif;line-height:1.05;margin:0;font-weight:600}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:28px}h3{font-size:17px;margin:0 0 8px}p{margin:0;max-width:70ch}
+button,select,input,textarea{font:inherit;color:inherit}
+button,select,input:not([type=checkbox]){min-height:44px;border-radius:6px;border:1px solid var(--line);background:var(--bg);padding:8px 12px}
+button{cursor:pointer}button:hover{border-color:var(--blue)}
+.main{background:var(--blue);color:var(--on);border-color:var(--blue);font-weight:700}
+:focus-visible{outline:3px solid var(--fire);outline-offset:2px}
+.arena{background:#2343d3;color:#fff}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 24px}
+.field{display:grid;grid-template-columns:clamp(56px,14vw,128px) minmax(0,1fr) clamp(56px,14vw,128px);gap:clamp(8px,2vw,24px);align-items:center;margin-top:28px}
+.field img{width:100%;image-rendering:pixelated;display:block}.field>img:last-child{transform:scaleX(-1)}
+.lane+.lane{margin-top:14px}.lane div:first-child{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;font-weight:700}
+.track{position:relative;height:28px;background:#1731a4;border-radius:4px;margin-top:4px;padding-right:28px}
+.ball{position:relative;height:28px}.ball img{position:absolute;left:0;width:28px;height:28px}
+.fill{position:absolute;inset:0 auto 0 0;background:#5f7cf5;border-radius:4px}
+.stones{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.stones button{text-align:left;padding:12px;background:var(--panel);border-color:transparent;line-height:1.3}
+.stones button[aria-pressed=true]{background:var(--blue);color:var(--on)}
+.stones b,.stones span{display:block}.stones span{font-size:14px}
+.next{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;padding-top:0}
+.next ol{margin:0;padding-left:22px}.next li{padding:4px 0}
+.link{border:0;background:none;padding:6px 0;text-align:left;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.tools{position:sticky;top:0;z-index:2;background:var(--panel);padding-block:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tools input[type=search]{flex:1 1 180px}
+.check{display:flex;gap:8px;align-items:center;min-height:44px}
+input[type=checkbox]{width:24px;height:24px;accent-color:var(--blue);margin:0;flex:none}
+section{margin-bottom:40px}.sys{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:8px;border-bottom:3px solid var(--blue)}
+.sys span{color:var(--soft)}
+.task{display:grid;grid-template-columns:44px minmax(0,1fr) auto;border-bottom:1px solid var(--line);padding:6px 0;align-items:start}
+.task>label{display:grid;place-items:center;height:44px;width:36px}
+.name{border:0;background:none;padding:10px 0 0;min-height:0;text-align:left;font-weight:700;width:100%}
+.name:hover{color:var(--blue)}.isdone .name{text-decoration:line-through;color:var(--soft);font-weight:400}
+.meta{font-size:14px;color:var(--soft);padding-bottom:6px}.must{color:light-dark(#b53a00,#ffa26f);font-weight:700}
+.more{grid-column:2/-1;padding:6px 0 14px;display:grid;gap:10px}.more[hidden]{display:none}
+.more a{color:var(--blue)}.more ul{margin:0;padding-left:20px}.more li{padding:3px 0}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.foot{background:var(--panel);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}.foot ul,.foot ol{margin:0;padding-left:20px}.foot li{padding:3px 0}.foot h2{grid-column:1/-1}
+dialog{width:min(620px,calc(100vw - 24px));border:0;border-radius:10px;background:var(--bg);color:var(--ink);padding:20px;max-height:92vh;overflow:auto}
+dialog::backdrop{background:#060a22b3}dialog form{display:grid;gap:12px}dialog label{display:grid;gap:4px;font-weight:700}
+dialog textarea{width:100%;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:10px;font-weight:400;resize:vertical}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#toast{position:fixed;left:16px;right:16px;bottom:16px;margin:auto;width:fit-content;max-width:calc(100vw - 32px);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:6px;display:flex;gap:12px;align-items:center;z-index:5}
+#toast[hidden]{display:none}#toast button{background:none;color:inherit;border-color:currentColor}
+#note{padding:24px 0;color:var(--soft)}
+@media(max-width:820px){.stones{grid-template-columns:repeat(3,minmax(0,1fr))}.next,.foot{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.tools{position:static}.task{grid-template-columns:40px minmax(0,1fr)}.task>select{grid-column:2;width:fit-content;margin-bottom:6px}.more{grid-column:1/-1}.stones{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head><body>
+<header class="band arena">
+<div class="top"><h1>Pocket Wizards plan</h1><p id="left"></p></div>
+<div class="field"><img alt="" id="w1"><div id="lanes"></div><img alt="" id="w2"></div>
+</header>
+<div class="band"><div class="stones" id="stones" role="group" aria-label="Filter by milestone"></div></div>
+<div class="band next"><div><h3>Next for you</h3><ol id="nextyou"></ol></div><div><h3>Ready to give to an agent</h3><ol id="nextagent"></ol></div></div>
+<div class="band tools">
+<select id="owner" aria-label="Who does it"><option value="">Everyone's tasks</option><option value="you">Your tasks</option><option value="agent">Agent tasks</option></select>
+<label class="check"><input type="checkbox" id="hide">Hide done</label>
+<input type="search" id="find" placeholder="Search tasks" aria-label="Search tasks">
+<button id="add" class="main">Add task</button></div>
+<main class="band"><p id="note" role="status">Loading tasks…</p><div id="list"></div></main>
+<footer class="band foot"><h2>What was agreed</h2>
+<div><h3>Working with agents</h3><ul>
+<li>The agent writes a system's "For your code" section first. You approve it before the rest is built.</li>
+<li>You call its methods, listen to its signals and change its Inspector settings. Each side edits only its own files and asks first.</li>
+<li>Your tasks have reading and a finish line, but no hints unless you ask.</li>
+<li>The agent reviews your code when you ask.</li></ul></div>
+<div><h3>Fight rules</h3><ul>
+<li>Real time, one against one, with three lanes and a hand of 4.</li>
+<li>Mana starts at 5, holds 10 and gains 1 every 2 seconds.</li>
+<li>Spells cost 1 to 10. A deck's only limit is its total cost: 24, 32 or 48.</li>
+<li>Mana doubles at 2 minutes. At 3 minutes the healthier wizard wins.</li>
+<li>Online, the host's phone runs the fight.</li></ul></div>
+<div><h3>If time runs short, cut in this order</h3><ol><li>Reflecting</li><li>Toxic</li><li>The tutorial, replaced by one help screen</li><li>The 48 mana mode</li></ol></div>
+<div><h3>Check-ins, every two weeks</h3><p id="checkins"></p><p style="margin-top:8px">Compare hours spent with what got done, then move tasks or cut. The plan uses 135 of about 140 hours, so there's almost no slack.</p></div>
+<div><h3>Not in this version</h3><p>Matching with strangers, unlocks, accounts and app stores.</p></div>
+</footer>
+<dialog id="edit" aria-labelledby="edith"><form id="form"><h2 id="edith">Add task</h2>
+<label>Task<input id="f-title" required maxlength="120"></label>
+<div class="pair"><label>System<input id="f-system" list="systems" required maxlength="40"></label><label>Who<select id="f-owner"><option value="you">You</option><option value="agent">Agent</option></select></label>
+<label>Milestone<select id="f-milestone"></select></label><label>Priority<select id="f-priority"><option value="1">Must</option><option value="2">Should</option><option value="3">Could</option></select></label></div>
+<label>Your hours<input id="f-hours" type="number" min="0" max="200" step="0.5" value="0"></label>
+<label>What it is<textarea id="f-what" rows="3"></textarea></label><label>Done when<textarea id="f-doneWhen" rows="2"></textarea></label>
+<div class="acts"><button class="main">Save task</button><button type="button" data-close>Cancel</button></div></form><datalist id="systems"></datalist></dialog>
+<dialog id="brief" aria-labelledby="briefh"><form method="dialog"><h2 id="briefh">Brief for an agent</h2><p>Paste this into a new session opened on the game's folder.</p>
+<textarea id="brieftext" rows="14" readonly aria-label="Brief"></textarea><div class="acts"><button type="button" id="copy" class="main">Copy brief</button><button type="button" data-close>Close</button></div></form></dialog>
+<div id="toast" role="status" hidden><span></span><button hidden>Undo</button></div>
+<script>{
+const $=id=>document.getElementById(id),el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
+const WIZ="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAAXNSR0IArs4c6QAAAD1JREFUGJV9jUEOwEAIAgf//+fpxW7cxJYLiYATAFVaScJQqc7jLAN8Bz3KFq64Lvn6hdg+HMRfCFAbe44edgEp+IlUUP4AAAAASUVORK5CYII=";
+const BALL="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAAXNSR0IArs4c6QAAADlJREFUGJWFj7ENADAMwnD//5kuicRAVcZgREAj21YIQJJoZkI0E9CeT0va1jR0IPUEtuL/ZCTqzAtc/x0FpgJrLAAAAABJRU5ErkJggg==";
+const STONES=[["jan","Offline fight","Jan 31"],["feb","Components and decks","Feb 28"],["mar","Online fights","Mar 28"],["apr","Art, sound, balance","Apr 18"],["may","Phone fixes, launch","May 1"],["later","After the demo",""]];
+const PRI={1:"Must",2:"Should",3:"Could"},SYSTEMS=["Groundwork","Spell core","Bases","Components","Fight loop","Practice opponent","Saving and sharing","Menus","Online play","Art and feel","Sound","Balance","Demo launch"];
+const CHECKS=[[2027,0,15],[2027,0,29],[2027,1,12],[2027,1,26],[2027,2,12],[2027,2,26],[2027,3,9],[2027,3,23]].map(d=>new Date(...d));
+const START=new Date(2027,0,1),END=new Date(2027,4,1),DAY=864e5;
+const rows=new Map(),secs=new Map(),open=new Set(),queue=new Map();
+let tasks=new Map(),db=null,live=false,editing=null,stone="",toastTimer;
+const rank=m=>{const i=STONES.findIndex(s=>s[0]===m);return i<0?9:i},num=v=>Number(v)||0,list=v=>Array.isArray(v)?v:[];
+const byPriority=(a,b)=>num(a.priority)-num(b.priority)||rank(a.milestone)-rank(b.milestone)||num(a.order)-num(b.order);
+const byTime=(a,b)=>rank(a.milestone)-rank(b.milestone)||num(a.priority)-num(b.priority)||num(a.order)-num(b.order);
+const hrs=n=>n+(n===1?" hour":" hours"),stoneName=m=>{const s=STONES[rank(m)];return s?s[2]?"by "+s[2]:"after the demo":""};
+const waits=t=>list(t.needs).map(i=>tasks.get(i)).filter(n=>n&&!n.done);
+$("w1").src=$("w2").src=WIZ;
+$("f-milestone").append(...STONES.map(s=>new Option(s[2]?`${s[1]}, by ${s[2]}`:s[1],s[0])));
+function toast(text,undo){const box=$("toast");box.firstChild.textContent=text;const b=box.lastChild;b.hidden=!undo;b.onclick=()=>{box.hidden=true;undo&&undo()};box.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>box.hidden=true,undo?9000:4000)}
+function write(id,run,fail="That didn't save. Try again."){if(!live){toast("Tasks aren't connected yet, so nothing was saved.");draw();return Promise.resolve(false)}
+ const job=(queue.get(id)||Promise.resolve()).then(()=>run(db.doc("tasks/"+id))).then(()=>true,()=>{toast(fail);draw();return false});queue.set(id,job);return job}
+const change=(id,data)=>write(id,d=>d.update(data));
+function remove(id){const {id:_,...copy}=tasks.get(id);write(id,d=>d.delete()).then(ok=>ok&&toast("Task deleted.",()=>write(id,d=>d.set(copy))))}
+function briefFor(t){const needs=list(t.needs).map(i=>tasks.get(i)).filter(Boolean);
+ return [`Task for Pocket Wizards: ${t.title}`,"",t.what,"",`Done when: ${t.doneWhen}`,needs.length?`\nBuilds on: ${needs.map(n=>n.title+(n.done?" (done)":" (not done yet)")).join("; ")}`:"","","How to work:","- Read CLAUDE.md, CONTEXT.md and docs/adr first, and use the glossary's words.",'- Write only the "For your code" section first: signals, settings and documented methods with empty bodies. Stop and wait for approval before building the rest.',"- Put anything visible in scenes and resources, not in code.","- Edit only files that belong to this task. Ask before changing hand-written files.","- Test in a scratch copy of the project, then say how to check each part of \"Done when\" by hand."].join("\n").replace(/\n{3,}/g,"\n\n")}
+function goTo(id){stone="";$("owner").value="";$("hide").checked=false;$("find").value="";open.add(id);draw();const r=rows.get(id);r.root.scrollIntoView({block:"center"});r.name.focus({preventScroll:true})}
+function makeRow(id){const tick=el("input",{type:"checkbox"}),name=el("button",{className:"name",type:"button"}),meta=el("div",{className:"meta"}),owner=el("select",{},new Option("You","you"),new Option("Agent","agent")),more=el("div",{className:"more",id:"more-"+id});
+ tick.onchange=()=>change(id,{done:tick.checked});owner.onchange=()=>change(id,{owner:owner.value});
+ name.onclick=()=>{open.has(id)?open.delete(id):open.add(id);fill(id)};name.setAttribute("aria-controls",more.id);
+ const root=el("div",{className:"task"},el("label",{},tick),el("div",{},name,meta),owner,more);return{root,tick,name,meta,owner,more,sig:""}}
+function fill(id){const r=rows.get(id),t=tasks.get(id),w=waits(t),isOpen=open.has(id),sig=JSON.stringify([t,w.map(n=>n.id),isOpen,list(t.needs).map(i=>tasks.get(i)?.title)]);
+ r.tick.checked=!!t.done;r.owner.value=t.owner;if(r.sig===sig)return;r.sig=sig;
+ r.root.classList.toggle("isdone",!!t.done);r.tick.setAttribute("aria-label","Done: "+t.title);r.owner.setAttribute("aria-label","Who does: "+t.title);
+ r.name.textContent=t.title;r.name.setAttribute("aria-expanded",isOpen);
+ r.meta.replaceChildren(el("span",{className:num(t.priority)===1?"must":"",textContent:PRI[t.priority]||""}),`, ${stoneName(t.milestone)}`+(num(t.hours)?`, ${hrs(num(t.hours))} of yours`:"")+(w.length&&!t.done?`, waiting on ${w.length} ${w.length===1?"task":"tasks"}`:""));
+ r.more.hidden=!isOpen;if(!isOpen){r.more.replaceChildren();return}
+ const kids=[el("p",{textContent:t.what||""}),el("p",{},el("b",{textContent:"Done when: "}),t.doneWhen||"")];
+ const needs=list(t.needs).map(i=>tasks.get(i)).filter(Boolean);
+ if(needs.length)kids.push(el("div",{},el("b",{textContent:"Needs first"}),el("ul",{},...needs.map(n=>{const b=el("button",{type:"button",className:"link",textContent:n.title+(n.done?" (done)":"")});b.onclick=()=>goTo(n.id);return el("li",{},b)}))));
+ const read=list(t.reading).filter(x=>x&&String(x.url).startsWith("https://"));
+ if(read.length)kids.push(el("div",{},el("b",{textContent:"Reading"}),el("ul",{},...read.map(x=>el("li",{},el("a",{href:x.url,target:"_blank",rel:"noopener",textContent:x.label}))))));
+ const acts=el("div",{className:"acts"}),btn=(text,fn)=>{const b=el("button",{type:"button",textContent:text});b.onclick=fn;acts.append(b)};
+ if(t.owner==="agent")btn("Agent brief",()=>{$("brieftext").value=briefFor(tasks.get(id));$("brief").showModal()});
+ btn("Edit",()=>openEdit(id));btn("Delete",()=>remove(id));kids.push(acts);r.more.replaceChildren(...kids)}
+function order(parent,nodes){nodes.forEach((n,i)=>{if(parent.children[i]!==n)parent.insertBefore(n,parent.children[i]||null)});while(parent.children.length>nodes.length)parent.lastChild.remove()}
+function draw(){const all=[...tasks.values()],q=$("find").value.trim().toLowerCase(),who=$("owner").value,hide=$("hide").checked;
+ for(const id of[...rows.keys()])if(!tasks.has(id)){rows.get(id).root.remove();rows.delete(id);open.delete(id)}
+ const show=all.filter(t=>(!who||t.owner===who)&&(!stone||t.milestone===stone)&&(!hide||!t.done)&&(!q||[t.title,t.what,t.system].join(" ").toLowerCase().includes(q)));
+ const names=[...new Set([...SYSTEMS,...all.map(t=>t.system)])].filter(s=>show.some(t=>t.system===s));
+ order($("list"),names.map(s=>{if(!secs.has(s)){const count=el("span"),box=el("div");secs.set(s,{count,box,root:el("section",{},el("div",{className:"sys"},el("h2",{textContent:s}),count),box)})}
+  const sec=secs.get(s),mine=all.filter(t=>t.system===s);sec.count.textContent=`${mine.filter(t=>t.done).length} of ${mine.length} done`;
+  order(sec.box,show.filter(t=>t.system===s).sort(byPriority).map(t=>{if(!rows.has(t.id))rows.set(t.id,makeRow(t.id));fill(t.id);return rows.get(t.id).root}));return sec.root}));
+ if(live){$("note").hidden=show.length>0;$("note").textContent=all.length?"No tasks match. Clear the search or filters to see the rest.":"No tasks yet. Add the first one above."}
+ $("systems").replaceChildren(...names.map(s=>new Option(s)));summary(all)}
+function summary(all){const now=new Date(),demo=all.filter(t=>t.milestone!=="later"),mine=demo.filter(t=>t.owner==="you"),bots=demo.filter(t=>t.owner==="agent"),sum=a=>a.reduce((n,t)=>n+num(t.hours),0);
+ const total=sum(mine),spent=sum(mine.filter(t=>t.done)),bd=bots.filter(t=>t.done).length,days=Math.max(0,Math.ceil((END-now)/DAY)),span=(END-START)/DAY;
+ $("left").textContent=days?`${days} days until the May 1 demo`:"Demo day has arrived";
+ const lanes=[["Your work",total?spent/total:0,`${spent} of ${hrs(total)}`],["Agent work",bots.length?bd/bots.length:0,`${bd} of ${bots.length} tasks`],["Time gone",Math.min(1,Math.max(0,(now-START)/(END-START))),`${Math.min(span,Math.max(0,Math.floor((now-START)/DAY)))} of ${Math.round(span)} days`]];
+ $("lanes").replaceChildren(...lanes.map(([n,f,v])=>{const pct=(f*100).toFixed(1)+"%";return el("div",{className:"lane"},el("div",{},el("span",{textContent:n}),el("span",{textContent:v})),el("div",{className:"track"},el("div",{className:"ball"},Object.assign(el("div",{className:"fill"}),{style:`width:calc(${pct} + 14px)`}),Object.assign(el("img",{src:BALL,alt:""}),{style:`left:${pct};image-rendering:pixelated`}))))}));
+ if(!$("stones").children.length)$("stones").append(...STONES.map(s=>{const b=el("button",{type:"button"},el("b",{textContent:s[2]||"Later"}),el("span",{textContent:s[1]}),el("span"));b.onclick=()=>{stone=stone===s[0]?"":s[0];keep();draw()};return b}));
+ STONES.forEach((s,i)=>{const b=$("stones").children[i],own=all.filter(t=>t.milestone===s[0]&&t.owner==="you");b.setAttribute("aria-pressed",stone===s[0]);b.lastChild.textContent=`${sum(own.filter(t=>t.done))} of ${sum(own)} hours`});
+ for(const[who,box]of[["you","nextyou"],["agent","nextagent"]]){const up=all.filter(t=>t.owner===who&&!t.done&&t.milestone!=="later"&&!waits(t).length).sort(byTime).slice(0,4);
+  $(box).replaceChildren(...(up.length?up.map(t=>{const b=el("button",{type:"button",className:"link",textContent:t.title});b.onclick=()=>goTo(t.id);return el("li",{},b)}):[el("li",{textContent:live?"Nothing is ready":"Loading"})]))}
+ const next=CHECKS.find(d=>d-now>-DAY);$("checkins").replaceChildren(...CHECKS.flatMap((d,i)=>[i?", ":"",el(d===next?"b":"span",{textContent:d.toLocaleDateString("en-US",{month:"short",day:"numeric"})+(d===next?" (next)":"")})]))}
+const FIELDS=["title","system","owner","milestone","priority","hours","what","doneWhen"];
+function openEdit(id,draft){editing=id||null;const t=draft||tasks.get(id)||{title:"",system:"",owner:"you",milestone:stone||"jan",priority:2,hours:0,what:"",doneWhen:""};
+ $("edith").textContent=id?"Edit task":"Add task";for(const f of FIELDS)$("f-"+f).value=t[f]??"";$("edit").showModal()}
+const readForm=()=>{const d={};for(const f of FIELDS){const v=$("f-"+f).value;d[f]=f==="priority"||f==="hours"?num(v):v.trim()}return d};
+$("form").onsubmit=async e=>{e.preventDefault();const d=readForm();if(!d.title||!d.system)return;
+ const id=editing||"added-"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+ const ok=await(editing?change(id,d):write(id,r=>r.set({...d,id,needs:[],reading:[],done:false,order:1000+tasks.size})));if(ok){$("edit").close();toast("Task saved.")}};
+$("add").onclick=()=>openEdit();document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
+$("copy").onclick=()=>{$("brieftext").select();navigator.clipboard.writeText($("brieftext").value).then(()=>toast("Brief copied."),()=>toast("Copying was blocked. The text is selected, so copy it by hand."))};
+const KEY="pw-plan-view",keep=()=>{try{localStorage.setItem(KEY,JSON.stringify({stone,owner:$("owner").value,hide:$("hide").checked}))}catch{}};
+try{const v=JSON.parse(localStorage.getItem(KEY)||"{}");stone=STONES.some(s=>s[0]===v.stone)?v.stone:"";$("owner").value=v.owner||"";$("hide").checked=!!v.hide}catch{}
+$("owner").onchange=$("hide").onchange=()=>{keep();draw()};$("find").oninput=draw;draw();
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({find:$("find").value,open:[...open],draft:$("edit").open?{id:editing,data:readForm()}:null}));
+hot?.ready?.(s=>{if(!s)return;$("find").value=s.find||"";list(s.open).forEach(i=>open.add(i));draw();if(s.draft)openEdit(s.draft.id,s.draft.data)});
+const slow=setTimeout(()=>{$("note").hidden=false;$("note").textContent="The saved tasks can't be reached yet. Still trying."},10000);
+const lost=()=>{clearTimeout(slow);live=false;$("note").hidden=false;$("note").textContent="The saved tasks can't be reached here. Open this page on claude.ai while signed in, then reload."};
+(async()=>{db=await window.claude?.use?.("db");if(!db)return lost();
+ db.collection("tasks").onSnapshot(s=>{if(s.metadata.fromCache&&!s.docs.length)return;tasks=new Map(s.docs.map(d=>[d.id,{...d.data(),id:d.id}]));if(!s.metadata.fromCache||tasks.size){live=true;clearTimeout(slow)}draw()},lost)})().catch(lost);
+}</script></body></html>

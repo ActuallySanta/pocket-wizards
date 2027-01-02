@@ -78,93 +78,93 @@ columns = 2
 
 [node name="CostName" type="Label" parent="Margin/Content/SpellInfo/StatsPanel/Stats" unique_id=174956313]
 layout_mode = 2
-text = "Cost"
-theme_type_variation = &"SmallLabel"
 size_flags_horizontal = 3
+theme_type_variation = &"SmallLabel"
+text = "Cost"
 
 [node name="CostValue" type="Label" parent="Margin/Content/SpellInfo/StatsPanel/Stats" unique_id=653898835]
-layout_mode = 2
-text = "0"
 unique_name_in_owner = true
+layout_mode = 2
 theme_type_variation = &"SmallLabel"
+text = "0"
 horizontal_alignment = 2
 
 [node name="DamageName" type="Label" parent="Margin/Content/SpellInfo/StatsPanel/Stats" unique_id=1149530750]
 layout_mode = 2
-text = "Damage"
-theme_type_variation = &"SmallLabel"
 size_flags_horizontal = 3
+theme_type_variation = &"SmallLabel"
+text = "Damage"
 
 [node name="DamageValue" type="Label" parent="Margin/Content/SpellInfo/StatsPanel/Stats" unique_id=2095491820]
-layout_mode = 2
-text = "0"
 unique_name_in_owner = true
+layout_mode = 2
 theme_type_variation = &"SmallLabel"
+text = "0"
 horizontal_alignment = 2
 
 [node name="SpeedName" type="Label" parent="Margin/Content/SpellInfo/StatsPanel/Stats" unique_id=75063764]
 layout_mode = 2
-text = "Speed"
-theme_type_variation = &"SmallLabel"
 size_flags_horizontal = 3
+theme_type_variation = &"SmallLabel"
+text = "Speed"
 
 [node name="SpeedValue" type="Label" parent="Margin/Content/SpellInfo/StatsPanel/Stats" unique_id=1771516274]
-layout_mode = 2
-text = "0"
 unique_name_in_owner = true
+layout_mode = 2
 theme_type_variation = &"SmallLabel"
+text = "0"
 horizontal_alignment = 2
 
 [node name="StartDelayName" type="Label" parent="Margin/Content/SpellInfo/StatsPanel/Stats" unique_id=270629943]
 layout_mode = 2
-text = "Start Delay"
-theme_type_variation = &"SmallLabel"
 size_flags_horizontal = 3
+theme_type_variation = &"SmallLabel"
+text = "Start Delay"
 
 [node name="StartDelayValue" type="Label" parent="Margin/Content/SpellInfo/StatsPanel/Stats" unique_id=1680072113]
-layout_mode = 2
-text = "0"
 unique_name_in_owner = true
+layout_mode = 2
 theme_type_variation = &"SmallLabel"
+text = "0"
 horizontal_alignment = 2
 
 [node name="LifetimeName" type="Label" parent="Margin/Content/SpellInfo/StatsPanel/Stats" unique_id=1326067866]
 layout_mode = 2
-text = "Lifetime"
-theme_type_variation = &"SmallLabel"
 size_flags_horizontal = 3
+theme_type_variation = &"SmallLabel"
+text = "Lifetime"
 
 [node name="LifetimeValue" type="Label" parent="Margin/Content/SpellInfo/StatsPanel/Stats" unique_id=1366108538]
-layout_mode = 2
-text = "0"
 unique_name_in_owner = true
+layout_mode = 2
 theme_type_variation = &"SmallLabel"
+text = "0"
 horizontal_alignment = 2
 
 [node name="PierceName" type="Label" parent="Margin/Content/SpellInfo/StatsPanel/Stats" unique_id=1894485202]
 layout_mode = 2
-text = "Pierce"
-theme_type_variation = &"SmallLabel"
 size_flags_horizontal = 3
+theme_type_variation = &"SmallLabel"
+text = "Pierce"
 
 [node name="PierceValue" type="Label" parent="Margin/Content/SpellInfo/StatsPanel/Stats" unique_id=246404476]
-layout_mode = 2
-text = "0"
 unique_name_in_owner = true
+layout_mode = 2
 theme_type_variation = &"SmallLabel"
+text = "0"
 horizontal_alignment = 2
 
 [node name="HealthName" type="Label" parent="Margin/Content/SpellInfo/StatsPanel/Stats" unique_id=1665575455]
 layout_mode = 2
-text = "Health"
-theme_type_variation = &"SmallLabel"
 size_flags_horizontal = 3
+theme_type_variation = &"SmallLabel"
+text = "Health"
 
 [node name="HealthValue" type="Label" parent="Margin/Content/SpellInfo/StatsPanel/Stats" unique_id=777017366]
-layout_mode = 2
-text = "0"
 unique_name_in_owner = true
+layout_mode = 2
 theme_type_variation = &"SmallLabel"
+text = "0"
 horizontal_alignment = 2
 
 [node name="ComponentPanel" type="PanelContainer" parent="Margin/Content" unique_id=1610528324]
@@ -248,11 +248,11 @@ size_flags_vertical = 3
 horizontal_scroll_mode = 0
 
 [node name="EffectsLabel" type="Label" parent="Margin/Content/EffectsPanel/Content/Scroll" unique_id=294926624]
-layout_mode = 2
-text = "No effects yet"
 unique_name_in_owner = true
+layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"SmallLabel"
+text = "No effects yet"
 autowrap_mode = 3
 
 [node name="CostWarningLabel" type="Label" parent="Margin/Content" unique_id=1387205946]
@@ -265,10 +265,10 @@ horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="SavedLabel" type="Label" parent="Margin/Content" unique_id=1242521612]
-layout_mode = 2
-text = "Spell saved!"
 unique_name_in_owner = true
 visible = false
+layout_mode = 2
+text = "Spell saved!"
 horizontal_alignment = 1
 
 [node name="Buttons" type="HBoxContainer" parent="Margin/Content" unique_id=1531545383]
@@ -278,15 +278,15 @@ theme_override_constants/separation = 16
 [node name="BackButton" type="Button" parent="Margin/Content/Buttons" unique_id=1574953553]
 custom_minimum_size = Vector2(0, 88)
 layout_mode = 2
-text = "Go Back"
 size_flags_horizontal = 3
+text = "Go Back"
 
 [node name="SaveButton" type="Button" parent="Margin/Content/Buttons" unique_id=42830000]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 88)
 layout_mode = 2
-text = "Save Spell"
-unique_name_in_owner = true
 size_flags_horizontal = 3
+text = "Save Spell"
 
 [connection signal="text_changed" from="Margin/Content/NameEdit" to="." method="_on_name_edit_text_changed"]
 [connection signal="pressed" from="Margin/Content/Buttons/BackButton" to="." method="_on_back_button_pressed"]
