@@ -10,7 +10,15 @@ Folder layout: see the table in `README.md`.
 
 ## Running and testing
 
-There's no test framework yet. Godot 4.8 is the Steam copy:
+Run every rule check (costs, lanes, damage and decks) after changing a rule. It makes its own scratch copy, and exits with 0 for pass or 1 for fail:
+
+```bash
+powershell -ExecutionPolicy Bypass -File Tools/run_rule_checks.ps1
+```
+
+When a rule is added or changed on purpose, update its group in `Scripts/Checks/`. A new group extends `RuleCheckGroup` and needs a node in `Scenes/Checks/rule_checks.tscn`.
+
+Godot 4.8 is the Steam copy:
 
 ```bash
 "/c/Program Files (x86)/Steam/steamapps/common/Godot Engine/godot.windows.opt.tools.64.exe"

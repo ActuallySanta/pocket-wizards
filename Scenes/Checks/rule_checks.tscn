@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://cjg6854r2hdyt"]
+
+[ext_resource type="Script" uid="uid://dbif6uowpalf5" path="res://Scripts/Checks/rule_checks.gd" id="1_checks"]
+[ext_resource type="Script" uid="uid://fjw1w0cxu2ax" path="res://Scripts/Checks/cost_checks.gd" id="2_costs"]
+[ext_resource type="Script" uid="uid://cjksujt4lf6ku" path="res://Scripts/Checks/lane_checks.gd" id="3_lanes"]
+[ext_resource type="Script" uid="uid://bmjwq61rfytx5" path="res://Scripts/Checks/damage_checks.gd" id="4_damage"]
+[ext_resource type="PackedScene" uid="uid://dgp54eeulrda7" path="res://Scenes/player.tscn" id="5_wizard"]
+[ext_resource type="PackedScene" uid="uid://rxhajywkxwn0" path="res://Scenes/ball_spell.tscn" id="6_spell"]
+[ext_resource type="Script" uid="uid://dn8x1d8gw3p1j" path="res://Scripts/Checks/deck_checks.gd" id="7_decks"]
+
+[node name="RuleChecks" type="Node"]
+script = ExtResource("1_checks")
+
+[node name="Costs" type="Node" parent="."]
+script = ExtResource("2_costs")
+
+[node name="Lanes" type="Node" parent="."]
+script = ExtResource("3_lanes")
+
+[node name="Damage" type="Node" parent="."]
+script = ExtResource("4_damage")
+wizard_scene = ExtResource("5_wizard")
+spell_scene = ExtResource("6_spell")
+
+[node name="Decks" type="Node" parent="."]
+script = ExtResource("7_decks")
