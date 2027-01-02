@@ -55,7 +55,6 @@ func move_spell(_move_vector: Vector2i):
 
 
 func _physics_process(delta: float) -> void:
-	print(velocity)
 	move_and_slide()
 
 
@@ -114,7 +113,6 @@ func on_spell_collision(_spell: RuntimeSpellParent):
 
 
 func on_player_collision(_player: Player):
-	print(_player.name)
 	if (_player != caster):
 		trigger_spell(_player)
 	pass

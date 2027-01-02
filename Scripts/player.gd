@@ -24,8 +24,6 @@ func _ready() -> void:
 	for i in FightSettings.get_shared().hand_size:
 		spell_hand.append(spell_deck.draw_card())
 
-	print(spell_hand)
-
 
 func _input(event: InputEvent) -> void:
 	if (event.is_action_pressed("DEBUG_cast_spell")):
@@ -48,8 +46,6 @@ func cast_spell(_hand_position: int):
 	mana -= _spell.cost
 
 	on_cast_spell.emit(_spell)
-
-	print(name + " MANA: " + str(mana))
 
 	var _instance: RuntimeSpellParent = _spell.base.scene.instantiate()
 	if _instance is not RuntimeSpellParent:

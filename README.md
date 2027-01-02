@@ -1,6 +1,6 @@
 # Pocket Wizards
 
-A game made in Godot 4.8. The project is an empty starting point for now.
+A game made in Godot 4.8.
 
 ## Running it from source
 
