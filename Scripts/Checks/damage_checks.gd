@@ -75,6 +75,9 @@ func _check_touching() -> void:
 func _add_wizard() -> Player:
 	var wizard: Player = wizard_scene.instantiate()
 	wizard.health = WIZARD_HEALTH
+	# A wizard draws its hand as soon as it's added. These checks never cast from it, so
+	# the deck can stay empty.
+	wizard.spell_deck = SpellDeck.new()
 	add_child(wizard)
 	return wizard
 

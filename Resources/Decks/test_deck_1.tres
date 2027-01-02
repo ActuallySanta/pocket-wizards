@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SpellDeck" format=3 uid="uid://ca34vt73o3rvy"]
+
+[ext_resource type="Script" uid="uid://dnfmcedrf01cv" path="res://Scripts/Spell System/spell_resource.gd" id="1_wtjno"]
+[ext_resource type="Resource" uid="uid://be06mn3nexi1" path="res://Resources/Spells/charging_test_spell.tres" id="2_fvl8n"]
+[ext_resource type="Resource" uid="uid://bu4rydf87njiw" path="res://Resources/Spells/test_spell.tres" id="3_mfx4h"]
+[ext_resource type="Script" uid="uid://ck4wuc47usdtg" path="res://Scripts/Spell System/spell_deck.gd" id="4_dhymb"]
+
+[resource]
+script = ExtResource("4_dhymb")
+deck_name = "Test Deck 1"
+cards = Array[ExtResource("1_wtjno")]([ExtResource("3_mfx4h"), ExtResource("3_mfx4h"), ExtResource("2_fvl8n"), ExtResource("3_mfx4h"), ExtResource("2_fvl8n"), ExtResource("3_mfx4h"), ExtResource("2_fvl8n"), ExtResource("3_mfx4h")])
+metadata/_custom_type_script = "uid://ck4wuc47usdtg"

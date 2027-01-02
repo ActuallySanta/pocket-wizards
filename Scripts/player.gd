@@ -1,8 +1,9 @@
 extends Node2D
 class_name Player
 
-@export var equipped_spells: Array[SpellResource]
+@export var spell_deck: SpellDeck
 
+var spell_hand: Array[SpellResource]
 var health: int = FightSettings.get_shared().wizard_health
 var mana: int = FightSettings.get_shared().starting_mana
 signal on_take_damage(_amount: int)
@@ -13,13 +14,19 @@ signal on_mana_refill
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	spell_deck.load_cards()
 	on_die.connect(player_die)
 	%"Mana Refill Timer".timeout.connect(refill_mana)
+
+	for i in FightSettings.get_shared().hand_size:
+		spell_hand.append(spell_deck.draw_card())
+
+	print(spell_hand)
 
 
 func _input(event: InputEvent) -> void:
 	if (event.is_action_pressed("DEBUG_cast_spell")):
-		cast_spell(equipped_spells.pick_random())
+		cast_spell(spell_hand.pick_random())
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -51,6 +58,13 @@ func cast_spell(_spell: SpellResource):
 	add_child(_instance)
 	_instance.position = %Spawnpoint.position
 
+	spell_hand.erase(_spell)
+	#Draw a new card to replace it
+	spell_hand.append(spell_deck.draw_card())
+
+	var _succeeded: bool = spell_deck.return_card_to_deck(_spell)
+	if (!_succeeded):
+		push_error("Tried to return a card that wasn't in the original deck")
 	pass
 
 
