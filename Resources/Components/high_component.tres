@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="StatComponent" format=3 uid="uid://cp1hnd0pipc5j"]
+
+[ext_resource type="Script" uid="uid://yw3aqpt0kb1k" path="res://Scripts/Spell System/Components/stat_component.gd" id="1_stat"]
+[ext_resource type="Script" uid="uid://boji0ri33hw25" path="res://Scripts/Spell System/spell_stat_block.gd" id="2_block"]
+
+[sub_resource type="Resource" id="Resource_high"]
+script = ExtResource("2_block")
+lane_shift = 1
+
+[resource]
+script = ExtResource("1_stat")
+name = "High"
+cost = 1
+stat_mods = SubResource("Resource_high")

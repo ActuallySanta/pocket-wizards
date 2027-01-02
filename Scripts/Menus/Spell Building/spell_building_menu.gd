@@ -17,15 +17,15 @@ signal spell_saved(spell: SpellResource)
 ## The player pressed Go Back. The spell on screen is kept until the game closes.
 signal back_pressed
 
-## The kind of spell being built, such as the ball. Must be a [RuntimeSpellParent].
-@export var base_spell_scene: PackedScene
+## The kind of spell being built, such as the ball.
+@export var base: SpellBase
 
 
 ## Returns a new spell with the name and components that are on screen.
 func build_spell() -> SpellResource:
 	var spell := SpellResource.new()
 	spell.name = _name_edit.text.strip_edges()
-	spell.base_spell_scene = base_spell_scene
+	spell.base = base
 	for button in _get_picked_buttons():
 		spell.components.append(button.component)
 	return spell
@@ -65,7 +65,7 @@ func _ready() -> void:
 	for button: ComponentButton in _component_buttons.get_children():
 		button.toggled.connect(_on_component_toggled)
 	DragScroll.fix_tree(self)
-	_spell_sprite.texture = SpellPreview.get_sprite(base_spell_scene)
+	_spell_sprite.texture = SpellPreview.get_sprite(base.scene)
 	_refresh()
 
 

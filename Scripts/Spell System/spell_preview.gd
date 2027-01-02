@@ -3,7 +3,7 @@ class_name SpellPreview
 ##
 ## [codeblock]
 ## var stats := SpellPreview.get_stats(spell)
-## sprite.texture = SpellPreview.get_sprite(spell.base_spell_scene)
+## sprite.texture = SpellPreview.get_sprite(spell.base.scene)
 ## [/codeblock]
 
 #region For your code
@@ -11,14 +11,7 @@ class_name SpellPreview
 ## Returns the stats [param spell] would have when cast: its base's stats plus the
 ## bonuses of every component. The result is a copy, so changing it is safe.
 static func get_stats(spell: SpellResource) -> SpellStatBlock:
-	var base_spell: RuntimeSpellParent = spell.base_spell_scene.instantiate()
-	var stats: SpellStatBlock = base_spell.stats.duplicate()
-	base_spell.free()
-
-	for component in spell.components:
-		if component.stat_mods:
-			stats.add(component.stat_mods)
-	return stats
+	return spell.base.get_stats(spell.components)
 
 
 ## Returns the sprite of [param base_spell_scene], taken from its node called

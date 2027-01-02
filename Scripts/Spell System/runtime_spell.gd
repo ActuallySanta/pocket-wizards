@@ -3,24 +3,23 @@ extends CharacterBody2D
 
 var caster: Player
 
-@export var stats: SpellStatBlock
+var base: SpellBase
+var stats: SpellStatBlock
 
 var player_direction: int = 0
 
 
-func setup(_player_dir: int, _components: Array[SpellComponent], _caster: Player) -> void:
+func setup(
+	_player_dir: int, _base: SpellBase, _components: Array[SpellComponent], _caster: Player
+) -> void:
 	player_direction = _player_dir
 	caster = _caster
+	base = _base
 	components = _components
-
-	# Resources are shared between instances, so copy before adding the bonuses.
-	stats = stats.duplicate()
-	for component in components:
-		if component.stat_mods:
-			stats.add(component.stat_mods)
+	stats = base.get_stats(components)
 
 
-@export var components: Array[SpellComponent]
+var components: Array[SpellComponent]
 var _active_components: Array[SpellComponent] = []
 
 # Instance IDs of the spells this one has already touched.
@@ -28,7 +27,11 @@ var _touched_spell_ids: Array[int] = []
 
 
 func _ready() -> void:
-	for component in components:
+	if (base == null):
+		push_error("Call setup before adding a spell to the scene.")
+		return
+
+	for component: SpellComponent in base.behaviors + components:
 		var copy: SpellComponent = component.duplicate()
 		_active_components.append(copy)
 
@@ -58,6 +61,13 @@ func _physics_process(delta: float) -> void:
 
 #region For your code
 
+## The lanes the spell covers right now, counting its components. Read only. It
+## follows [member stats], and compares with [method SpellLanes.share_lane].
+var lanes: SpellLanes.Lane:
+	get:
+		return SpellLanes.get_lanes(base.starting_lanes, stats.lane_shift, stats.lane_reach)
+
+
 ## Ends the spell without a hit: runs every component's on_expired, then removes
 ## the spell. Runs by itself once [member SpellStatBlock.lifetime] seconds have
 ## passed since launch. Does nothing if the spell has already ended.
@@ -74,11 +84,13 @@ func expire_spell():
 ## running on_spell_collision on each. Call this when a hitbox detects a spell.
 ## A spell that is standing still notices a frame late, when the other may already
 ## be gone, so whichever spell notices first tells the other. Each pair of spells
-## only reacts once, and spells from the same caster ignore each other.
+## only reacts once. Spells from the same caster, or with no lane in common, ignore
+## each other.
 func touch_spell(other_spell: RuntimeSpellParent) -> void:
 	if (
 		is_queued_for_deletion() or other_spell.is_queued_for_deletion()
 		or other_spell.caster == caster or _touched_spell_ids.has(other_spell.get_instance_id())
+		or not SpellLanes.share_lane(lanes, other_spell.lanes)
 	):
 		return
 
@@ -129,9 +141,8 @@ func trigger_spell(_target: Node2D):
 ## It enters the scene at the end of the frame, so this is safe to call from
 ## any component method.
 func spawn_copy(copy_components: Array[SpellComponent]) -> RuntimeSpellParent:
-	var spell_scene: PackedScene = load(scene_file_path)
-	var copy: RuntimeSpellParent = spell_scene.instantiate()
-	copy.setup(player_direction, copy_components, caster)
+	var copy: RuntimeSpellParent = base.scene.instantiate()
+	copy.setup(player_direction, base, copy_components, caster)
 	copy.position = position
 	# Hits arrive during physics callbacks, where adding a body directly fails.
 	get_parent().add_child.call_deferred(copy)

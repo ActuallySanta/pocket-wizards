@@ -2,7 +2,7 @@
 
 [ext_resource type="Theme" uid="uid://bp1qktw3htmys" path="res://Themes/menu_theme.tres" id="1_menu_t"]
 [ext_resource type="Script" uid="uid://bfl1kugcncb8" path="res://Scripts/Menus/Spell Building/spell_building_menu.gd" id="2_spell_"]
-[ext_resource type="PackedScene" uid="uid://rxhajywkxwn0" path="res://Scenes/ball_spell.tscn" id="3_ball_s"]
+[ext_resource type="Resource" uid="uid://ddd3cluh0qnrr" path="res://Resources/Bases/ball_base.tres" id="3_ball_s"]
 [ext_resource type="PackedScene" uid="uid://t5os3jvuwvpc" path="res://Scenes/Components/component_button.tscn" id="4_compon"]
 [ext_resource type="Resource" uid="uid://dh3mk1lkmxls3" path="res://Resources/Components/speedy_component.tres" id="5_speedy"]
 [ext_resource type="Resource" uid="uid://bymb5stcymku" path="res://Resources/Components/charging_component.tres" id="6_chargi"]
@@ -16,7 +16,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_menu_t")
 script = ExtResource("2_spell_")
-base_spell_scene = ExtResource("3_ball_s")
+base = ExtResource("3_ball_s")
 
 [node name="Background" type="TextureRect" parent="." unique_id=1305957920]
 layout_mode = 1

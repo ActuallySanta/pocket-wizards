@@ -23,6 +23,12 @@ extends Resource
 @export var pierce_count: int = 0.0
 ##How many hits the spell can take, before triggering
 @export var spell_health: int = 0.0
+## How many lanes the spell moves up, or down if negative. High adds 1 and Low
+## takes 1 away. See [method SpellLanes.get_lanes].
+@export var lane_shift: int = 0
+## How many lanes further up and down the spell reaches, or fewer if negative.
+## Bigger adds 1 and Smaller takes 1 away. See [method SpellLanes.get_lanes].
+@export var lane_reach: int = 0
 
 
 ## Adds every stat in [param other] to this block, changing this block only.

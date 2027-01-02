@@ -21,7 +21,7 @@ func show_spell(new_spell: SpellResource) -> void:
 	spell = new_spell
 	_name_label.text = spell.name
 	_cost_label.text = str(spell.cost)
-	_sprite.texture = SpellPreview.get_sprite(spell.base_spell_scene)
+	_sprite.texture = SpellPreview.get_sprite(spell.base.scene)
 
 #endregion
 

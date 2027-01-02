@@ -3,7 +3,9 @@ class_name SpellResource
 
 @export var components: Array[SpellComponent]
 @export var name: String
-@export var base_spell_scene: PackedScene
+## The kind of spell this is. Its stats, lanes and behaviors are edited in here, and
+## every spell with the same base shares them.
+@export var base: SpellBase
 
 var cost: int:
 	get:

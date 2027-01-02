@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="SpellResource" format=3 uid="uid://be06mn3nexi1"]
 
-[ext_resource type="PackedScene" uid="uid://rxhajywkxwn0" path="res://Scenes/ball_spell.tscn" id="1_ehu7u"]
+[ext_resource type="Resource" uid="uid://ddd3cluh0qnrr" path="res://Resources/Bases/ball_base.tres" id="1_ehu7u"]
 [ext_resource type="Script" uid="uid://cadrunm6wugdl" path="res://Scripts/Spell System/Components/component_parent.gd" id="2_tovlv"]
 [ext_resource type="Resource" uid="uid://bymb5stcymku" path="res://Resources/Components/charging_component.tres" id="3_ehu7u"]
 [ext_resource type="Script" uid="uid://dnfmcedrf01cv" path="res://Scripts/Spell System/spell_resource.gd" id="4_amfpe"]
@@ -9,5 +9,5 @@
 script = ExtResource("4_amfpe")
 components = Array[ExtResource("2_tovlv")]([ExtResource("3_ehu7u")])
 name = "Test Spell"
-base_spell_scene = ExtResource("1_ehu7u")
+base = ExtResource("1_ehu7u")
 metadata/_custom_type_script = "uid://dnfmcedrf01cv"

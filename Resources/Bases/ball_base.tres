@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SpellBase" format=3 uid="uid://ddd3cluh0qnrr"]
+
+[ext_resource type="Script" uid="uid://cadrunm6wugdl" path="res://Scripts/Spell System/Components/component_parent.gd" id="1_idt0p"]
+[ext_resource type="PackedScene" uid="uid://rxhajywkxwn0" path="res://Scenes/ball_spell.tscn" id="1_scene"]
+[ext_resource type="Script" uid="uid://cn11j3o3na2ga" path="res://Scripts/Spell System/spell_base.gd" id="2_base"]
+[ext_resource type="Script" uid="uid://boji0ri33hw25" path="res://Scripts/Spell System/spell_stat_block.gd" id="3_stats"]
+
+[sub_resource type="Resource" id="Resource_stats"]
+script = ExtResource("3_stats")
+move_speed = 5.0
+on_hit_damage = 3
+lifetime = -1.0
+
+[resource]
+script = ExtResource("2_base")
+scene = ExtResource("1_scene")
+stats = SubResource("Resource_stats")

@@ -25,13 +25,13 @@ func _process(delta: float) -> void:
 
 
 func cast_spell(_spell: SpellResource):
-	var _instance: RuntimeSpellParent = _spell.base_spell_scene.instantiate()
+	var _instance: RuntimeSpellParent = _spell.base.scene.instantiate()
 	if _instance is not RuntimeSpellParent:
 		_instance.queue_free()
 		push_error("Passed scene is not a spell!")
 		return
 
-	_instance.setup(sign(scale.x), _spell.components, self)
+	_instance.setup(sign(scale.x), _spell.base, _spell.components, self)
 
 	add_child(_instance)
 	_instance.position = %Spawnpoint.position
