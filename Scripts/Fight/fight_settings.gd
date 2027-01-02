@@ -51,6 +51,10 @@ extends Resource
 ## cost. Raising it allows smaller decks in every game mode.
 @export var mana_per_deck_entry: int
 
+@export_group("Practice opponent")
+## Seconds between the practice opponent's casts. The speed-up doesn't change it.
+@export var practice_opponent_seconds_per_cast: float
+
 
 ## Returns the one set of fight settings that the whole game uses. Every call
 ## returns the same resource, so changing a value on it changes it everywhere.

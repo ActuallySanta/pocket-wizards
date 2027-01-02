@@ -32,3 +32,4 @@ speed_up_multiplier = 2.0
 decision_seconds = 180.0
 game_modes = Array[ExtResource("1_kefur")]([SubResource("Resource_yohc6"), SubResource("Resource_dvrpy"), SubResource("Resource_le1ai")])
 mana_per_deck_entry = 4
+practice_opponent_seconds_per_cast = 4.0

@@ -5,6 +5,7 @@
 [ext_resource type="Resource" uid="uid://bk0yr3hibnpar" path="res://Resources/Decks/test_deck.tres" id="3_jjvhh"]
 [ext_resource type="Resource" uid="uid://ca34vt73o3rvy" path="res://Resources/Decks/test_deck_1.tres" id="4_kry3j"]
 [ext_resource type="PackedScene" uid="uid://c52iqknajpo4t" path="res://Scenes/Fight/fight_display.tscn" id="5_kry3j"]
+[ext_resource type="PackedScene" uid="uid://b6qb7gdeel36f" path="res://Scenes/Fight/practice_opponent.tscn" id="6_opponent"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_21xkr"]
 font_size = 48
@@ -20,6 +21,9 @@ spell_deck = ExtResource("3_jjvhh")
 position = Vector2(25, -40)
 scale = Vector2(-1, 1)
 spell_deck = ExtResource("4_kry3j")
+
+[node name="PracticeOpponent" parent="." node_paths=PackedStringArray("wizard") instance=ExtResource("6_opponent")]
+wizard = NodePath("../Player2")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1759258232]
 zoom = Vector2(8, 8)
@@ -78,3 +82,7 @@ position = Vector2(3, -29)
 scale = Vector2(0.07, 0.2)
 polygon = PackedVector2Array(-280, -24.000002, 192.00003, -24, 192.00003, -16, -279.99997, -16)
 uv = PackedVector2Array(-282.39996, -24, 192.00003, -24, 192.00003, -16, -279.99997, -16)
+
+[connection signal="ready" from="." to="PracticeOpponent" method="start_casting"]
+[connection signal="on_die" from="Player" to="PracticeOpponent" method="stop_casting"]
+[connection signal="on_die" from="Player2" to="PracticeOpponent" method="stop_casting"]

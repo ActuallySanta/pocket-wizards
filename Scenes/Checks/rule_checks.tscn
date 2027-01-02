@@ -7,6 +7,8 @@
 [ext_resource type="PackedScene" uid="uid://dgp54eeulrda7" path="res://Scenes/player.tscn" id="5_wizard"]
 [ext_resource type="PackedScene" uid="uid://rxhajywkxwn0" path="res://Scenes/ball_spell.tscn" id="6_spell"]
 [ext_resource type="Script" uid="uid://dn8x1d8gw3p1j" path="res://Scripts/Checks/deck_checks.gd" id="7_decks"]
+[ext_resource type="Script" uid="uid://bl3qxoy1lv4pp" path="res://Scripts/Checks/practice_opponent_checks.gd" id="8_opponent"]
+[ext_resource type="PackedScene" uid="uid://b6qb7gdeel36f" path="res://Scenes/Fight/practice_opponent.tscn" id="9_opponent_scene"]
 
 [node name="RuleChecks" type="Node"]
 script = ExtResource("1_checks")
@@ -24,3 +26,9 @@ spell_scene = ExtResource("6_spell")
 
 [node name="Decks" type="Node" parent="."]
 script = ExtResource("7_decks")
+
+[node name="PracticeOpponent" type="Node" parent="."]
+script = ExtResource("8_opponent")
+wizard_scene = ExtResource("5_wizard")
+spell_scene = ExtResource("6_spell")
+opponent_scene = ExtResource("9_opponent_scene")
