@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://dk8u0n33q3me7" path="res://Scripts/fight_manager.gd" id="1_kry3j"]
 [ext_resource type="Resource" uid="uid://bk0yr3hibnpar" path="res://Resources/Decks/test_deck.tres" id="3_jjvhh"]
 [ext_resource type="Resource" uid="uid://ca34vt73o3rvy" path="res://Resources/Decks/test_deck_1.tres" id="4_kry3j"]
+[ext_resource type="PackedScene" uid="uid://c52iqknajpo4t" path="res://Scenes/Fight/fight_display.tscn" id="5_kry3j"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_21xkr"]
 font_size = 48
@@ -53,6 +54,11 @@ offset_bottom = 23.0
 grow_horizontal = 0
 text = "TEST"
 label_settings = SubResource("LabelSettings_21xkr")
+
+[node name="FightDisplay" parent="CanvasLayer/Game UI" unique_id=1766891648 node_paths=PackedStringArray("local_wizard", "opponent_wizard") instance=ExtResource("5_kry3j")]
+layout_mode = 1
+local_wizard = NodePath("../../../Player")
+opponent_wizard = NodePath("../../../Player2")
 
 [node name="Polygon2D" type="Polygon2D" parent="." unique_id=1622237992]
 position = Vector2(3, -43)

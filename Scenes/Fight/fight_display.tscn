@@ -1,0 +1,271 @@
+[gd_scene format=3 uid="uid://c52iqknajpo4t"]
+
+[ext_resource type="Theme" uid="uid://bp1qktw3htmys" path="res://Themes/menu_theme.tres" id="1_theme"]
+[ext_resource type="Script" uid="uid://5sjk0dki6hq4" path="res://Scripts/Fight/fight_display.gd" id="2_display"]
+[ext_resource type="PackedScene" uid="uid://cbacjrfu2gn5s" path="res://Scenes/Fight/hand_card.tscn" id="3_card"]
+
+[sub_resource type="StyleBoxFlat" id="bar_background"]
+bg_color = Color(0.1, 0.1, 0.1, 1)
+
+[sub_resource type="StyleBoxFlat" id="health_fill"]
+bg_color = Color(0.68, 0.2, 0.2, 1)
+
+[sub_resource type="StyleBoxFlat" id="mana_fill"]
+bg_color = Color(0.18, 0.38, 0.72, 1)
+
+[node name="FightDisplay" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("1_theme")
+script = ExtResource("2_display")
+card_scene = ExtResource("3_card")
+dimmed_card_color = Color(0.45, 0.45, 0.45, 1)
+
+[node name="Clock" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -100.0
+offset_top = 24.0
+offset_right = 100.0
+offset_bottom = 128.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="ClockLabel" type="Label" parent="Clock"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HeaderLabel"
+text = "3:00"
+horizontal_alignment = 1
+
+[node name="SpeedUpSign" type="Label" parent="Clock"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_type_variation = &"SmallLabel"
+text = "Mana refills faster"
+horizontal_alignment = 1
+
+[node name="LocalStatus" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 0
+offset_left = 160.0
+offset_top = 320.0
+offset_right = 160.0
+offset_bottom = 320.0
+mouse_filter = 2
+
+[node name="Bars" type="VBoxContainer" parent="LocalStatus"]
+layout_mode = 1
+anchors_preset = 0
+offset_left = -100.0
+offset_top = -144.0
+offset_right = 100.0
+offset_bottom = -76.0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 2
+
+[node name="HealthBar" type="ProgressBar" parent="LocalStatus/Bars"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("bar_background")
+theme_override_styles/fill = SubResource("health_fill")
+max_value = 10.0
+step = 1.0
+value = 10.0
+show_percentage = false
+
+[node name="NameLabel" type="Label" parent="LocalStatus/Bars/HealthBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 22
+text = "Health"
+vertical_alignment = 1
+
+[node name="ValueLabel" type="Label" parent="LocalStatus/Bars/HealthBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 22
+text = "10"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="OpponentStatus" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 0
+offset_left = 560.0
+offset_top = 320.0
+offset_right = 560.0
+offset_bottom = 320.0
+mouse_filter = 2
+
+[node name="Bars" type="VBoxContainer" parent="OpponentStatus"]
+layout_mode = 1
+anchors_preset = 0
+offset_left = -100.0
+offset_top = -144.0
+offset_right = 100.0
+offset_bottom = -76.0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 2
+
+[node name="OpponentHealthBar" type="ProgressBar" parent="OpponentStatus/Bars"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("bar_background")
+theme_override_styles/fill = SubResource("health_fill")
+max_value = 10.0
+step = 1.0
+value = 10.0
+show_percentage = false
+
+[node name="NameLabel" type="Label" parent="OpponentStatus/Bars/OpponentHealthBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 22
+text = "Health"
+vertical_alignment = 1
+
+[node name="ValueLabel" type="Label" parent="OpponentStatus/Bars/OpponentHealthBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 22
+text = "10"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="OpponentManaBar" type="ProgressBar" parent="OpponentStatus/Bars"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("bar_background")
+theme_override_styles/fill = SubResource("mana_fill")
+max_value = 10.0
+step = 1.0
+value = 5.0
+show_percentage = false
+
+[node name="NameLabel" type="Label" parent="OpponentStatus/Bars/OpponentManaBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 22
+text = "Mana"
+vertical_alignment = 1
+
+[node name="ValueLabel" type="Label" parent="OpponentStatus/Bars/OpponentManaBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 22
+text = "5"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="HandPanel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -328.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Content" type="VBoxContainer" parent="HandPanel"]
+custom_minimum_size = Vector2(688, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="ManaBar" type="ProgressBar" parent="HandPanel/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("bar_background")
+theme_override_styles/fill = SubResource("mana_fill")
+max_value = 10.0
+step = 1.0
+value = 5.0
+show_percentage = false
+
+[node name="NameLabel" type="Label" parent="HandPanel/Content/ManaBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 26
+text = "Mana"
+vertical_alignment = 1
+
+[node name="ValueLabel" type="Label" parent="HandPanel/Content/ManaBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 26
+text = "5"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Cards" type="HBoxContainer" parent="HandPanel/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 216)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12

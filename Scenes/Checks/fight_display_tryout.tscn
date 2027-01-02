@@ -1,0 +1,117 @@
+[gd_scene format=3 uid="uid://cfdld7fk38h57"]
+
+[ext_resource type="Script" uid="uid://c5txkh6bqffjd" path="res://Scripts/Checks/fight_display_tryout.gd" id="1_tryout"]
+[ext_resource type="PackedScene" uid="uid://c52iqknajpo4t" path="res://Scenes/Fight/fight_display.tscn" id="2_display"]
+[ext_resource type="Resource" uid="uid://bu4rydf87njiw" path="res://Resources/Spells/test_spell.tres" id="3_spell"]
+[ext_resource type="Resource" uid="uid://be06mn3nexi1" path="res://Resources/Spells/charging_test_spell.tres" id="4_charging"]
+[ext_resource type="Script" uid="uid://dnfmcedrf01cv" path="res://Scripts/Spell System/spell_resource.gd" id="5_resource"]
+[ext_resource type="Texture2D" uid="uid://dmn1makntmsel" path="res://Visual/Sprites/Players/Wizard_1.png" id="6_wizard"]
+[ext_resource type="Theme" uid="uid://bp1qktw3htmys" path="res://Themes/menu_theme.tres" id="7_theme"]
+
+[node name="FightDisplayTryout" type="Node" node_paths=PackedStringArray("fight_display")]
+script = ExtResource("1_tryout")
+fight_display = NodePath("Screen/FightDisplay")
+spells = Array[ExtResource("5_resource")]([ExtResource("3_spell"), ExtResource("3_spell"), ExtResource("4_charging"), null])
+
+[node name="Camera" type="Camera2D" parent="."]
+zoom = Vector2(8, 8)
+
+[node name="LeftWizard" type="Sprite2D" parent="."]
+position = Vector2(-25, -40)
+scale = Vector2(2, 2)
+texture = ExtResource("6_wizard")
+
+[node name="RightWizard" type="Sprite2D" parent="."]
+position = Vector2(25, -40)
+scale = Vector2(-2, 2)
+texture = ExtResource("6_wizard")
+
+[node name="Screen" type="CanvasLayer" parent="."]
+
+[node name="FightDisplay" parent="Screen" node_paths=PackedStringArray("local_wizard", "opponent_wizard") instance=ExtResource("2_display")]
+local_wizard = NodePath("../../LeftWizard")
+opponent_wizard = NodePath("../../RightWizard")
+
+[node name="Controls" type="VBoxContainer" parent="Screen"]
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 32.0
+offset_top = -200.0
+offset_right = -32.0
+offset_bottom = 280.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("7_theme")
+
+[node name="MyHealthName" type="Label" parent="Screen/Controls"]
+layout_mode = 2
+text = "Your health"
+
+[node name="MyHealthSlider" type="HSlider" parent="Screen/Controls" groups=["tryout_sliders"]]
+layout_mode = 2
+max_value = 10.0
+step = 1.0
+value = 10.0
+
+[node name="MyManaName" type="Label" parent="Screen/Controls"]
+layout_mode = 2
+text = "Your mana"
+
+[node name="MyManaSlider" type="HSlider" parent="Screen/Controls" groups=["tryout_sliders"]]
+layout_mode = 2
+max_value = 10.0
+step = 1.0
+value = 5.0
+
+[node name="OpponentHealthName" type="Label" parent="Screen/Controls"]
+layout_mode = 2
+text = "Opponent health"
+
+[node name="OpponentHealthSlider" type="HSlider" parent="Screen/Controls" groups=["tryout_sliders"]]
+layout_mode = 2
+max_value = 10.0
+step = 1.0
+value = 8.0
+
+[node name="OpponentManaName" type="Label" parent="Screen/Controls"]
+layout_mode = 2
+text = "Opponent mana"
+
+[node name="OpponentManaSlider" type="HSlider" parent="Screen/Controls" groups=["tryout_sliders"]]
+layout_mode = 2
+max_value = 10.0
+step = 1.0
+value = 3.0
+
+[node name="TimeLeftName" type="Label" parent="Screen/Controls"]
+layout_mode = 2
+text = "Seconds left"
+
+[node name="TimeLeftSlider" type="HSlider" parent="Screen/Controls" groups=["tryout_sliders"]]
+layout_mode = 2
+max_value = 180.0
+step = 0.5
+value = 125.0
+
+[node name="SpeedUp" type="CheckButton" parent="Screen/Controls"]
+layout_mode = 2
+text = "Mana refills faster"
+
+[node name="DimFirstCard" type="CheckButton" parent="Screen/Controls"]
+layout_mode = 2
+text = "Dim the first card"
+
+[node name="TapLabel" type="Label" parent="Screen/Controls"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Tap a card"
+
+[connection signal="value_changed" from="Screen/Controls/MyHealthSlider" to="Screen/FightDisplay" method="show_health"]
+[connection signal="value_changed" from="Screen/Controls/MyManaSlider" to="Screen/FightDisplay" method="show_mana"]
+[connection signal="value_changed" from="Screen/Controls/OpponentHealthSlider" to="Screen/FightDisplay" method="show_opponent_health"]
+[connection signal="value_changed" from="Screen/Controls/OpponentManaSlider" to="Screen/FightDisplay" method="show_opponent_mana"]
+[connection signal="value_changed" from="Screen/Controls/TimeLeftSlider" to="Screen/FightDisplay" method="show_time_left"]
+[connection signal="toggled" from="Screen/Controls/SpeedUp" to="Screen/FightDisplay" method="show_speed_up"]
+[connection signal="toggled" from="Screen/Controls/DimFirstCard" to="." method="_on_dim_first_card_toggled"]

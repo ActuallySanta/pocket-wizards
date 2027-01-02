@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cbacjrfu2gn5s"]
+
+[ext_resource type="PackedScene" uid="uid://bar1gm7jkc5c8" path="res://Scenes/Components/spell_card.tscn" id="1_card"]
+
+[node name="HandCard" instance=ExtResource("1_card")]
+custom_minimum_size = Vector2(120, 216)
+size_flags_horizontal = 3
+toggle_mode = false
+
+[node name="Margin" parent="." index="0"]
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
