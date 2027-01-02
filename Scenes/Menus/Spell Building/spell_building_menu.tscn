@@ -255,6 +255,15 @@ size_flags_horizontal = 3
 theme_type_variation = &"SmallLabel"
 autowrap_mode = 3
 
+[node name="CostWarningLabel" type="Label" parent="Margin/Content" unique_id=1387205946]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_type_variation = &"SmallLabel"
+text = "Not allowed: a spell must cost %d to %d mana"
+horizontal_alignment = 1
+autowrap_mode = 3
+
 [node name="SavedLabel" type="Label" parent="Margin/Content" unique_id=1242521612]
 layout_mode = 2
 text = "Spell saved!"

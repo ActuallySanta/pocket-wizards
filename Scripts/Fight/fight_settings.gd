@@ -8,6 +8,7 @@ extends Resource
 ## [codeblock]
 ## var fight_settings := FightSettings.get_shared()
 ## var curr_mana: int = fight_settings.starting_mana
+## var can_save: bool = fight_settings.is_spell_cost_allowed(spell)
 ## var smallest_deck: int = fight_settings.get_min_deck_entries(game_mode)
 ## [/codeblock]
 
@@ -24,6 +25,12 @@ extends Resource
 @export var max_mana: int
 ## Seconds it takes to refill 1 mana before the speed-up.
 @export var seconds_per_mana: float
+
+@export_group("Spells")
+## The lowest cost a spell may have. A spell that costs exactly this much is allowed.
+@export var min_spell_cost: int
+## The highest cost a spell may have. A spell that costs exactly this much is allowed.
+@export var max_spell_cost: int
 
 @export_group("Hand")
 ## How many cards a wizard holds at once.
@@ -51,6 +58,14 @@ static func get_shared() -> FightSettings:
 	if (_shared == null):
 		_shared = load(SETTINGS_UID)
 	return _shared
+
+
+## Returns true if the cost of [param spell], its base and components together, is
+## from [member min_spell_cost] to [member max_spell_cost]. Returns false if the
+## spell is too cheap or too expensive. Changes nothing, and doesn't stop the spell
+## from being saved or cast.
+func is_spell_cost_allowed(spell: SpellResource) -> bool:
+	return spell.cost >= min_spell_cost and spell.cost <= max_spell_cost
 
 
 ## Returns the fewest entries a deck may have in [param game_mode], counting each

@@ -3,7 +3,8 @@ extends Control
 ## The screen where the player names a spell and picks its components.
 ##
 ## The stats, effects and sprite update as the player picks. The component buttons
-## are authored in the scene: see [ComponentButton] to add one.
+## are authored in the scene: see [ComponentButton] to add one. A spell whose cost
+## isn't allowed shows a warning and can't be saved.
 ## [codeblock]
 ## spell_building_menu.spell_saved.connect(write_spell_to_disk)
 ## var spell := spell_building_menu.build_spell()     # what's on screen right now
@@ -51,6 +52,7 @@ const NO_EFFECTS_TEXT: String = "No effects yet"
 @onready var _effects_label: Label = %EffectsLabel
 @onready var _save_button: Button = %SaveButton
 @onready var _saved_label: Label = %SavedLabel
+@onready var _cost_warning_label: Label = %CostWarningLabel
 
 @onready var _cost_value: Label = %CostValue
 @onready var _damage_value: Label = %DamageValue
@@ -66,6 +68,9 @@ func _ready() -> void:
 		button.toggled.connect(_on_component_toggled)
 	DragScroll.fix_tree(self)
 	_spell_sprite.texture = SpellPreview.get_sprite(base.scene)
+	# The label's text in the scene has a %d for each limit.
+	var fight_settings := FightSettings.get_shared()
+	_cost_warning_label.text %= [fight_settings.min_spell_cost, fight_settings.max_spell_cost]
 	_refresh()
 
 
@@ -95,7 +100,9 @@ func _refresh() -> void:
 			effect_lines.append("%s: %s" % [button.component.name, button.effect_text])
 	_effects_label.text = "\n".join(effect_lines) if effect_lines else NO_EFFECTS_TEXT
 
-	_save_button.disabled = spell.name.is_empty()
+	var is_cost_allowed: bool = FightSettings.get_shared().is_spell_cost_allowed(spell)
+	_cost_warning_label.visible = not is_cost_allowed
+	_save_button.disabled = spell.name.is_empty() or not is_cost_allowed
 
 
 func _on_component_toggled(_is_picked: bool) -> void:

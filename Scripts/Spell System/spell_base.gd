@@ -15,6 +15,9 @@ extends Resource
 
 ## The scene put on the battlefield. Its root must be a [RuntimeSpellParent].
 @export var scene: PackedScene
+## The mana this base adds to a spell's cost, before its components are added. The
+## whole spell must still fit [method FightSettings.is_spell_cost_allowed].
+@export var cost: int
 ## The stats a spell with this base has before its components are added.
 @export var stats: SpellStatBlock
 ## The lanes this base covers with no components.

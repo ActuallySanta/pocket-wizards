@@ -9,7 +9,7 @@ class_name SpellResource
 
 var cost: int:
 	get:
-		var _cost: int = 0
+		var _cost: int = base.cost if (base != null) else 0
 		for component in components:
 			_cost += component.cost
 		return _cost
