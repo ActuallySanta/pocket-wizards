@@ -13,12 +13,15 @@ func _ready() -> void:
 	player_2.on_mana_refill.connect(update_mana_ui)
 	update_mana_ui(null)
 
-	$"CanvasLayer/Game UI/FightDisplay".show_hand(player.spell_hand)
-	player.on_hand_changed.connect($"CanvasLayer/Game UI/FightDisplay".show_hand)
+	%FightDisplay.show_hand(player.spell_hand)
+	%FightDisplay.on_card_tapped.connect(send_cast_request)
+	player.on_hand_changed.connect($%FightDisplay.show_hand)
 	pass # Replace with function body.
 
 
 func update_mana_ui(_spell: SpellResource):
+	%FightDisplay.show_mana(player.mana)
+	%FightDisplay.show_opponent_mana(player_2.mana)
 	%"P1 Mana".text = "P1 MANA: " + str(player.mana)
 	%"P2 Mana".text = "P2 MANA: " + str(player_2.mana)
 
@@ -26,3 +29,7 @@ func update_mana_ui(_spell: SpellResource):
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
+
+
+func send_cast_request(hand_position: int, spell: SpellResource):
+	player.cast_spell(hand_position)

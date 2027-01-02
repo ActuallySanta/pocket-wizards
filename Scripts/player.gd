@@ -29,7 +29,7 @@ func _ready() -> void:
 
 func _input(event: InputEvent) -> void:
 	if (event.is_action_pressed("DEBUG_cast_spell")):
-		cast_spell(spell_hand.pick_random())
+		cast_spell(randi_range(0, spell_hand.size() - 1))
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -40,7 +40,8 @@ func _process(delta: float) -> void:
 	pass
 
 
-func cast_spell(_spell: SpellResource):
+func cast_spell(_hand_position: int):
+	var _spell: SpellResource = spell_hand[_hand_position]
 	if (mana < _spell.cost):
 		return
 
@@ -61,7 +62,7 @@ func cast_spell(_spell: SpellResource):
 	add_child(_instance)
 	_instance.position = %Spawnpoint.position
 
-	spell_hand.erase(_spell)
+	spell_hand.remove_at(_hand_position)
 	#Draw a new card to replace it
 	spell_hand.append(spell_deck.draw_card())
 
@@ -77,6 +78,8 @@ func player_die():
 
 
 func refill_mana():
+	if (mana >= FightSettings.get_shared().max_mana):
+		return
 	mana += 1
 	on_mana_refill.emit(null)
 

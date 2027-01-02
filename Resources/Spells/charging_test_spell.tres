@@ -8,6 +8,6 @@
 [resource]
 script = ExtResource("4_amfpe")
 components = Array[ExtResource("2_tovlv")]([ExtResource("3_ehu7u")])
-name = "Test Spell"
+name = "Charging Test Spell"
 base = ExtResource("1_ehu7u")
 metadata/_custom_type_script = "uid://dnfmcedrf01cv"

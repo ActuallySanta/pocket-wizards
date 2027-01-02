@@ -56,6 +56,7 @@ text = "TEST"
 label_settings = SubResource("LabelSettings_21xkr")
 
 [node name="FightDisplay" parent="CanvasLayer/Game UI" unique_id=1766891648 node_paths=PackedStringArray("local_wizard", "opponent_wizard") instance=ExtResource("5_kry3j")]
+unique_name_in_owner = true
 layout_mode = 1
 local_wizard = NodePath("../../../Player")
 opponent_wizard = NodePath("../../../Player2")
